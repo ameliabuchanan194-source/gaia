@@ -142,14 +142,14 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{up}index.html" aria-label="{SITE['name']} home">{WORDMARK}</a>
+<a class="brand" href="{up}index.html" aria-label="{SITE['name']} home">{MONOGRAM}</a>
 <nav class="nav" aria-label="Main">{nav_html}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<div class="fbrand">{MONOGRAM}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
+<div class="fbrand">{WORDMARK}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
 <nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
@@ -251,10 +251,12 @@ def build():
         ('renew', 'Updated as research moves', 'Science changes. When new evidence comes out, articles are revised and the change is noted.'),
     ]
     p_html = ''.join(f'<div>{ICONS[i]}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in principles)
-    body = f'''<section class="hero"><div class="wrap">
-<div><h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1><p class="lede">{html.escape(SITE['tagline'])}</p>
-<div class="row"><a class="btn" href="articles/index.html">Read the articles</a><a class="btn ghost" href="#newsletter">Get the newsletter</a></div></div>
-<div class="art"><img src="assets/hero.jpg" srcset="assets/hero-600.jpg 600w, assets/hero.jpg 1000w" sizes="(max-width: 760px) 92vw, 420px" width="1000" height="1000" alt="The Gaia monogram, a G above three waves, over rippling sage-green water"></div>
+    body = f'''<section class="hero">
+<img class="hero-bg" src="assets/hero-bg.jpg" srcset="assets/hero-bg-800.jpg 800w, assets/hero-bg.jpg 1563w" sizes="100vw" alt="" width="1563" height="1563">
+<div class="wrap">
+<h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1>
+<p class="lede">{html.escape(SITE['tagline'])}</p>
+<div class="row"><a class="btn light" href="articles/index.html">Read the articles</a><a class="btn ghost light" href="#newsletter">Get the newsletter</a></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
