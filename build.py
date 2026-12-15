@@ -54,10 +54,6 @@ def parse(path):
         if ': ' not in line:
             continue
         key, val = line.split(': ', 1)
-        if key == 'glance':  # glance: Strong|Mixed|Emerging|Limited | takeaway
-            lvl, _, what = val.partition('|')
-            meta.setdefault('glance', []).append((lvl.strip(), what.strip()))
-            continue
         if key == 'update':  # update: YYYY-MM-DD | what changed and why
             when, _, what = val.partition('|')
             updates.append((when.strip(), what.strip()))
@@ -230,26 +226,6 @@ SIGNUP = '''<section class="band alt" id="newsletter"><div class="wrap sign">
 <p class="note" role="status"></p>
 </form>
 </div></section>'''
-
-
-GLANCE_LEVELS = {
-    'Strong': 'Consistent findings from several studies, reviews or official bodies.',
-    'Mixed': 'Studies disagree, or the effect depends on how something is used.',
-    'Emerging': 'Early, small or single studies, or a question not yet measured.',
-    'Limited': 'Little good evidence for the claim.',
-}
-
-
-def glance_box(a):
-    note = '<p class="glance-note">Every claim in this article comes from a source listed at the end, and I update articles as the research moves on.</p>'
-    if not a.get('glance'):
-        return f'<div class="evidence">{ICONS["source"]}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>'
-    items = ''.join(f'<li><span class="ev {lvl.lower()}" title="{html.escape(GLANCE_LEVELS.get(lvl, ""))}">{html.escape(lvl)}</span><span>{inline(w)}</span></li>' for lvl, w in a['glance'])
-    key = ''.join(f'<span><b class="ev {k.lower()}">{k}</b> {html.escape(v)}</span>' for k, v in GLANCE_LEVELS.items())
-    return f'''<aside class="glance" aria-labelledby="glance-h"><h2 id="glance-h">Evidence at a glance</h2>
-<ul>{items}</ul>
-<details class="glance-key"><summary>What the labels mean</summary><div>{key}</div></details>
-{note}</aside>'''
 
 
 # ---------- research library ----------
@@ -430,7 +406,7 @@ def build():
 </div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
-{glance_box(a)}
+<div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
 {a['html']}
 {history}
 <details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} references</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>

@@ -7,11 +7,6 @@ published: 2026-12-08
 image_alt: A glass bottle of olive oil beside fresh olives
 image_credit: Photo by Roberta Sorge on Unsplash
 image_credit_url: https://unsplash.com/photos/clear-glass-cruet-bottle-uOBApnN_K7w
-glance: Strong | Cutting saturated fat lowers the risk of cardiovascular disease (by 17% in a Cochrane review).
-glance: Strong | Heating oils rich in polyunsaturated fats, especially again and again, creates harmful oxidation products.
-glance: Emerging | How much harm those products do at the levels people actually eat is still being studied.
-glance: Limited | Trials haven't found that linoleic acid, the main omega-6 in seed oils, causes inflammation.
-glance: Mixed | A high omega-6 to omega-3 ratio is linked to higher mortality, but mainly when omega-3 is low, and the studies are observational.
 ---
 Turn over the packet of almost any packaged food, and you’ll find one of these lurking in the ingredients list.
 

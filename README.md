@@ -27,10 +27,6 @@ Meta descriptions, Open Graph tags, Article structured data (with citations), ro
 
 `decoder.html` lets readers paste an ingredient list (laundry products, food packets, cookware boxes). Each ingredient is matched against `content/decoder.json`, a plain list of patterns and notes drawn only from Gaia's articles, and linked to the relevant article section. Matching happens in the reader's browser; nothing is sent anywhere.
 
-## Evidence at a glance
-
-Add lines like `glance: Strong | takeaway` to an article's header block (levels: Strong, Mixed, Emerging, Limited). They appear as a summary box at the top of the article.
-
 ## Share previews
 
 `python3 scripts/make_share_images.py` makes the 1200×630 images in `assets/share/` used when pages are shared on social media and messaging apps. Run it after adding an article or changing a title. Set `site_url` in `site.json` once the site has its address, so the images get full web addresses.
