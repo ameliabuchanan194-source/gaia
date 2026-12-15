@@ -4,6 +4,9 @@ slug: dirty-laundry
 description: What's really in laundry detergent, what the evidence says about fragrance, residue and babies' skin, and simple swaps that cut unnecessary exposure.
 category: Home & everyday exposures
 published: 2026-12-08
+image_alt: Laundry drying on a clothesline in the sun
+image_credit: Photo by Charlie Charoenwattana on Unsplash
+image_credit_url: https://unsplash.com/photos/laundry-is-drying-on-a-clothesline-outdoors-AJlCQ68ibrY
 ---
 What we wash our clothes and sheets in stays in the fabric and sits against our skin, our largest organ, day and night. Detergent residue left on clothes and linens can irritate the skin and can make existing eczema worse in susceptible people. For most people the risk is small, but laundry is a cheap, easy place to cut unnecessary exposure. The ingredients people worry about most often do the least to get clothes clean.
 

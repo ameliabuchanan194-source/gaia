@@ -4,6 +4,9 @@ slug: seed-oils
 description: Are seed oils really the villain? A look at processing, oxidation and the omega-6 to omega-3 balance, and what to cook with instead.
 category: Nutrition
 published: 2026-12-08
+image_alt: A glass bottle of olive oil beside fresh olives
+image_credit: Photo by Roberta Sorge on Unsplash
+image_credit_url: https://unsplash.com/photos/clear-glass-cruet-bottle-uOBApnN_K7w
 ---
 Turn over the packet of almost any packaged food, and you’ll find one of these lurking in the ingredients list.
 

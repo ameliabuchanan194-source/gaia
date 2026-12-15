@@ -4,6 +4,9 @@ slug: non-stick-pans
 description: After watching Dark Waters, I swapped my non-stick pans. What PTFE, PFOA and “forever chemicals" are, and safer cookware for everyday cooking.
 category: Home & everyday exposures
 published: 2026-12-08
+image_alt: Stainless steel pots and pans on a kitchen shelf
+image_credit: Photo by Adam Dachis on Unsplash
+image_credit_url: https://unsplash.com/photos/gray-stainless-steel-cookwares-in-kitchen-W1BG159xt5Q
 ---
 You can buy the healthiest food on the market, but if you're cooking it in a toxic pan, you're wasting your money. Non-stick pans are one of the most common sources in your kitchen of potential PFAS exposure. Replacing your worn non-stick pans with cast iron or stainless steel can reduce this unnecessary daily chemical exposure.
 
