@@ -90,6 +90,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .sign p{margin:0;color:var(--muted)}
 .signup{display:flex;gap:10px;flex-wrap:wrap}
 .signup input{flex:1 1 220px;min-height:48px;font:16px var(--sans);padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.signup .privacy{flex-basis:100%;font-size:13px;color:var(--muted);margin:4px 0 0 6px;max-width:52ch}
 .signup .note{flex-basis:100%;font-size:14px;color:var(--muted);margin:2px 0 0 6px;min-height:1.4em}
 @media(max-width:760px){.sign{grid-template-columns:1fr}}
 

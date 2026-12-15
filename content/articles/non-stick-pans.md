@@ -48,7 +48,7 @@ This creates a regulatory gap: harm may become clear only after widespread expos
 
 ## Better cookware choices
 
-The best alternatives are cast iron, stainless steel, and high-quality ceramic cookware. Cast iron is durable, naturally develops a non-stick surface when seasoned properly, and contains no synthetic non-stick coating. Ceramic-coated cookware can be convenient, though its coating may wear over time and should be replaced once damaged.
+The best alternatives are cast iron, stainless steel and enamelled cast iron. Cast iron is durable, naturally develops a non-stick surface when seasoned properly, and contains no synthetic non-stick coating. I'm more cautious about ceramic-coated non-stick pans, which are often marketed as the safe swap. I'll look at the research on them in a separate article.
 
 Stainless steel is durable and versatile, but it is not completely inert. Stainless steel can release nickel and chromium into food, especially during long cooking times, at low pH, or when the pan is new. One study found that tomato sauce cooked in stainless steel for six hours had nickel concentrations up to 26 times higher and chromium concentrations up to seven times higher than sauce cooked without stainless steel.
 
@@ -62,12 +62,12 @@ In my kitchen, stainless steel does most of the work. But stainless steel contai
 - Never preheat an empty non-stick pan on high heat.
 - Avoid using non-stick cookware above medium-high heat.
 - Use wooden utensils rather than metal ones on coated pans.
-- Choose cast iron, stainless steel, or ceramic for most everyday cooking.
-- Use enamelled cast iron or ceramic for long-cooked acidic foods.
+- Choose cast iron or stainless steel for most everyday cooking.
+- Use enamelled cast iron for long-cooked acidic foods.
 - Season cast iron properly to create a durable, naturally non-stick surface.
 - Be cautious with "PFOA-free" labels; check whether the product is explicitly PFAS-free.
 
-Regulation often moves slowly, but smarter choices do not need to wait for complete scientific certainty. Cast iron, stainless steel, and ceramic are accessible, durable alternatives, and with correct use they can be just as practical as non-stick cookware, without the same concerns about fluorinated coatings.
+Regulation often moves slowly, but smarter choices do not need to wait for complete scientific certainty. Cast iron and stainless steel are accessible, durable alternatives, and with correct use they can be just as practical as non-stick cookware, without the same concerns about fluorinated coatings.
 
 ## Sources
 
