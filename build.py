@@ -24,6 +24,8 @@ from datetime import date
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text())
+WORDMARK = (ROOT / 'assets' / 'wordmark.svg').read_text().replace('<svg ', '<svg class="wordmark" aria-hidden="true" focusable="false" ', 1)
+MONOGRAM = (ROOT / 'assets' / 'monogram.svg').read_text().replace('<svg ', '<svg class="monogram" aria-hidden="true" focusable="false" ', 1)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">')
@@ -155,7 +157,7 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
-<meta name="theme-color" content="#56633d">
+<meta name="theme-color" content="#4c583e">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/style.css">
@@ -164,14 +166,14 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{up}index.html">{LEAF}{SITE['name']}</a>
+<a class="brand" href="{up}index.html" aria-label="{SITE['name']} home">{WORDMARK}</a>
 <nav class="nav" aria-label="Main">{nav_html}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p>
+<div class="fbrand">{MONOGRAM}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
 <nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
@@ -274,7 +276,7 @@ def build():
     ]
     p_html = ''.join(f'<div>{ICONS[i]}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in principles)
     body = f'''<section class="hero"><div class="wrap">
-<div><h1>{SITE['name']}</h1><p class="lede">{html.escape(SITE['tagline'])}</p>
+<div><h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1><p class="lede">{html.escape(SITE['tagline'])}</p>
 <div class="row"><a class="btn" href="articles/index.html">Read the articles</a><a class="btn ghost" href="#newsletter">Get the newsletter</a></div></div>
 <div class="art">{sprig()}</div>
 </div></section>

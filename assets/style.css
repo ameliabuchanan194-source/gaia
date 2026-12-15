@@ -2,22 +2,22 @@
 VOICE   calm, warm, editorial: a researched wellness journal, not a shop
 IDEA    a herbarium notebook: pressed olive leaves, sage paper, careful footnotes
 PICTURE a hand-drawn olive sprig in the hero, echoed small in the header and footer
-COLOUR  sage paper, deep olive ink, soft leaf green; one muted gold for small marks
-TYPE    Cormorant Garamond for titles, DM Sans for reading
+COLOUR  the Gaia brand board: olive #4c583e, moss #768064, sage #90997f, stone #959581, mist #daded8, forest #2c3424
+TYPE    the Gaia wordmark (traced SVG); Cormorant Garamond for titles, DM Sans for reading
 LAYOUT  one reading column (max ~68ch), wide sage bands for home sections
 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f5f4ee,#171b14);
-  --paper:light-dark(#e6e9da,#20261b);
-  --paper-2:light-dark(#d7dcc4,#2a3122);
-  --ink:light-dark(#2a2e24,#e4e7d8);
-  --muted:light-dark(#646a58,#a9b09a);
-  --olive:light-dark(#56633d,#b3c293);
-  --deep:light-dark(#2f3a22,#e0e8cc);
-  --leaf:light-dark(#8e9c6e,#7f8f60);
-  --gold:light-dark(#a3843c,#cfb26a);
-  --line:light-dark(#cfd4bf,#343c2c);
+  --bg:light-dark(#f4f5f1,#1d2219);
+  --paper:light-dark(#daded8,#2c3424);
+  --paper-2:light-dark(#c6ccbf,#3a4430);
+  --ink:light-dark(#2c3424,#e3e6dd);
+  --muted:light-dark(#5f6852,#aab29c);
+  --olive:light-dark(#4c583e,#b9c3a4);
+  --deep:light-dark(#2c3424,#eef0e8);
+  --leaf:light-dark(#768064,#90997f);
+  --gold:light-dark(#959581,#959581);
+  --line:light-dark(#cdd2c6,#3a4430);
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -37,12 +37,14 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 /* header */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font:600 30px/1 var(--serif);letter-spacing:.02em}
-.brand svg{width:26px;height:26px}
+.brand{display:flex;align-items:center;text-decoration:none;color:var(--olive);padding:6px 0}
+.brand .wordmark{height:34px;width:auto;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1 .wordmark{display:block;width:clamp(200px,34vw,400px);height:auto;color:var(--olive)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
 .nav a:hover,.nav a[aria-current=page]{background:var(--paper);color:var(--deep)}
-@media(max-width:480px){.top .wrap{gap:8px;min-height:60px}.brand{font-size:26px;gap:8px}.brand svg{width:22px;height:22px}.nav{gap:0}.nav a{padding:10px 8px;font-size:14px}}
+@media(max-width:480px){.top .wrap{gap:8px;min-height:60px}.brand .wordmark{height:28px}.nav{gap:0}.nav a{padding:10px 8px;font-size:14px}}
 
 /* hero */
 .hero{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -125,7 +127,9 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:36px 0 44px;font-size:14px;color:var(--muted)}
-.foot .wrap{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.fbrand{display:flex;align-items:center;gap:20px}
+.foot .monogram{width:auto;height:58px;color:var(--olive);flex:none}
 .foot p{margin:0;max-width:56ch}
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 .foot a{color:var(--muted)}
