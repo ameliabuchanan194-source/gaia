@@ -135,7 +135,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
     up = '../' * depth
     full_title = title if title == SITE['name'] else f'{title} | {SITE["name"]}'
     canonical = f'<link rel="canonical" href="{SITE["site_url"].rstrip("/")}/{path}">' if SITE['site_url'] else ''
-    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('Decoder', 'decoder.html', 'decoder'), ('About', 'about.html', 'about')]
+    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('About', 'about.html', 'about')]
     nav_html = ''.join(f'<a href="{up}{href}"{" aria-current=page" if key == current else ""}>{label}</a>' for label, href, key in nav)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -143,7 +143,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
-<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition with evidence ratings and full source lists, search a tagged research library, paste product labels into an ingredient decoder, and sign up to a newsletter. Calm sage and olive design with rippling-water imagery.">
+<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition with evidence ratings and full source lists, search a tagged research library, and sign up to a newsletter. Calm sage and olive design with rippling-water imagery.">
 <meta name="description" content="{html.escape(description)}">
 {canonical}
 <meta property="og:site_name" content="{SITE['name']}">
@@ -171,7 +171,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fbrand">{WORDMARK}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
-<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}decoder.html">Label decoder</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
+<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
@@ -283,64 +283,6 @@ def write_research(articles):
         body=body, path='research', depth=0, current='research', share='research'))
 
 
-# ---------- label decoder ----------
-
-DECODER_EXAMPLES = [
-    ('Everyday liquid detergent', 'Aqua, Sodium Laureth Sulfate, C12-15 Pareth-7, Sodium Citrate, Parfum, Optical Brightener, Benzisothiazolinone, Methylisothiazolinone, Limonene, Linalool, Colorant'),
-    ('Fragrance-free detergent', 'Water, Sodium Coco Sulfate, Sodium Carbonate, Sodium Citrate, Glycerin, Sodium Percarbonate'),
-    ('Fabric softener', 'Aqua, Dialkyl Ester Ammonium Methosulfate, Esterquat, Parfum, Formic Acid, Colorant, Benzisothiazolinone, Hexyl Cinnamal, Linalool'),
-    ('Bag of crisps', 'Potatoes, Sunflower Oil (30%), Rapeseed Oil, Salt, Flavouring'),
-    ('Frying pan box', 'Aluminium body with PTFE non-stick coating. PFOA-free. Stainless steel handle. Suitable for all hobs.'),
-]
-
-
-def write_decoder(articles):
-    by_slug = {a['slug']: a for a in articles}
-    entries = json.loads((ROOT / 'content' / 'decoder.json').read_text())
-    for e in entries:
-        a = by_slug.get(e['article'])
-        e['href'] = f"articles/{e['article']}.html#{slugify(e['section'])}"
-        e['articleTitle'] = a['title'] if a else e['article']
-    data = json.dumps(entries, ensure_ascii=False).replace('</', '<\\/')
-    examples = ''.join(f'<button type="button" class="chip ex" data-example="{html.escape(v)}">{html.escape(k)}</button>' for k, v in DECODER_EXAMPLES)
-    legend = [('watch', 'Worth watching', 'Gaia\'s articles flag a real concern.'),
-              ('allergen', 'Known allergen', 'Must be named on labels; can trigger skin allergy.'),
-              ('aware', 'Good to know', 'Context worth understanding, rather than a red flag.'),
-              ('good', 'Gentler choice', 'An option Gaia suggests.')]
-    legend_html = ''.join(f'<li><span class="lvl {k}">{n}</span>{d}</li>' for k, n, d in legend)
-    body = f'''<header class="article-head"><div class="wrap"><div class="inner">
-<h1>Label decoder</h1>
-<p class="dek">Paste the ingredients from a laundry product, a food packet or a cookware box. The decoder highlights anything Gaia has written about, explains it in plain English, and links you to the research.</p>
-</div></div></header>
-<section class="band decoder" id="decoder"><div class="wrap dec-grid">
-<div class="dec-input">
-<label for="dec-text" class="dec-label">Ingredients or label text</label>
-<textarea id="dec-text" rows="7" placeholder="e.g. Aqua, Sodium Laureth Sulfate, Parfum, Limonene…" spellcheck="false"></textarea>
-<div class="chips ex-row"><b>Try an example</b>{examples}</div>
-<p class="ex-note">Examples are typical labels written for illustration, not specific brands.</p>
-<ul class="legend">{legend_html}</ul>
-</div>
-<div class="dec-out" aria-live="polite">
-<div id="dec-empty" class="dec-empty"><p><strong>Paste a label to begin,</strong> or try one of the examples.</p><p>Everything runs in your browser. Nothing you paste is sent anywhere.</p></div>
-<div id="dec-results" hidden>
-<h2 class="dec-h">Your label</h2>
-<p class="dec-summary" id="dec-summary"></p>
-<div class="dec-label-view" id="dec-view"></div>
-<h2 class="dec-h">What Gaia has found</h2>
-<ol class="dec-cards" id="dec-cards"></ol>
-<p class="dec-none" id="dec-none" hidden>Nothing here matches the ingredients Gaia has written about yet. That isn't a safety verdict: it just means none of these are covered in the articles so far.</p>
-</div>
-</div>
-</div>
-<div class="wrap"><p class="disclaimer dec-disc">The decoder only knows what's printed on the label and what Gaia's articles cover. It doesn't judge whether a product is safe, and a single word like "parfum" can stand for many undisclosed ingredients. If you have an allergy or a skin condition, check with your GP or pharmacist.</p></div>
-</section>
-<script type="application/json" id="decoder-data">{data}</script>'''
-    (OUT / 'decoder.html').write_text(page(
-        title='Label decoder',
-        description='Paste the ingredients from a detergent, food packet or cookware box and see what Gaia\'s research says about each one.',
-        body=body, path='decoder', depth=0, current='decoder', share='decoder'))
-
-
 # ---------- build ----------
 
 def build():
@@ -445,18 +387,12 @@ def build():
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
 <section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><div class="principles">{p_html}</div></div></section>
-<section class="band promo"><div class="wrap promo-grid">
-<div><h2>Not sure what's on the label?</h2><p>Paste the ingredients from your detergent, a food packet or a new pan, and the label decoder explains what each one is and what the research says.</p></div>
-<a class="btn" href="decoder.html">Try the label decoder</a>
-</div></section>
-{SIGNUP.replace('band alt', 'band alt')}'''
+{SIGNUP.replace('band alt', 'band')}'''
     (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['tagline'], body=body, path='', depth=0))
 
     # research library
     write_research(articles)
 
-    # label decoder
-    write_decoder(articles)
 
     # about
     about = (ROOT / 'content' / 'about.md').read_text()

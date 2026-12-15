@@ -73,7 +73,7 @@ async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     articles = [build.parse(p) for p in sorted((ROOT / 'content' / 'articles').glob('*.md'))]
     jobs = [(a['slug'], article_card(a)) for a in articles if (ROOT / 'assets' / 'articles' / f"{a['slug']}.jpg").exists()]
-    jobs += [('site', page_card('')), ('research', page_card('Research library')), ('decoder', page_card('Label decoder'))]
+    jobs += [('site', page_card('')), ('research', page_card('Research library'))]
     async with async_playwright() as p:
         kw = {'executable_path': '/usr/bin/google-chrome'} if pathlib.Path('/usr/bin/google-chrome').exists() else {}
         browser = await p.chromium.launch(args=['--no-sandbox'], **kw)
