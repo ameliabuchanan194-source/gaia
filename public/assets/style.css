@@ -1,7 +1,7 @@
 /*
 VOICE   calm, warm, editorial: a researched wellness journal, not a shop
 IDEA    a herbarium notebook: pressed olive leaves, sage paper, careful footnotes
-PICTURE the brand waves, large and white on a brand-olive panel, gently drifting
+PICTURE the Gaia monogram over rippling sage water (brand image), in a rounded panel
 COLOUR  the Gaia brand board: olive #4c583e, moss #768064, sage #90997f, stone #959581, mist #daded8, forest #2c3424
 TYPE    the Gaia wordmark (traced SVG); Cormorant Garamond for titles, DM Sans for reading
 LAYOUT  one reading column (max ~68ch), wide sage bands for home sections
@@ -52,14 +52,14 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .hero h1{font-size:clamp(46px,7.5vw,92px);letter-spacing:.01em}
 .hero p.lede{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:34ch;margin:18px 0 26px}
 .hero .art{aspect-ratio:1/1;max-width:420px;justify-self:center;width:100%;display:grid;place-items:center;border-radius:28px;background:radial-gradient(120% 90% at 30% 20%,#5a6849,#4c583e 55%,#414c35);box-shadow:0 24px 50px -28px rgba(44,52,36,.55);overflow:hidden}
-.hero .waves{width:64%;height:auto;color:#f4f5f1;animation:drift 9s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.hero .art{position:relative}
+.hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--olive);color:var(--bg);text-decoration:none;font:500 16px var(--sans);border:0;cursor:pointer}
 .btn:hover{background:var(--deep);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--olive);border:1px solid var(--olive)}
 .btn.ghost:hover{background:var(--olive);color:var(--bg)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:none;aspect-ratio:16/9;order:-1;margin-bottom:-8px}.hero .waves{width:46%}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:none;aspect-ratio:4/3;order:-1;margin-bottom:-8px}}
 
 /* sections */
 .band{padding:clamp(40px,6vw,80px) 0}

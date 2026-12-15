@@ -25,7 +25,6 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text())
 WORDMARK = (ROOT / 'assets' / 'wordmark.svg').read_text().replace('<svg ', '<svg class="wordmark" aria-hidden="true" focusable="false" ', 1)
-WAVES = (ROOT / 'assets' / 'waves.svg').read_text().replace('<svg ', '<svg class="waves" aria-hidden="true" focusable="false" ', 1)
 MONOGRAM = (ROOT / 'assets' / 'monogram.svg').read_text().replace('<svg ', '<svg class="monogram" aria-hidden="true" focusable="false" ', 1)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -255,7 +254,7 @@ def build():
     body = f'''<section class="hero"><div class="wrap">
 <div><h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1><p class="lede">{html.escape(SITE['tagline'])}</p>
 <div class="row"><a class="btn" href="articles/index.html">Read the articles</a><a class="btn ghost" href="#newsletter">Get the newsletter</a></div></div>
-<div class="art">{WAVES}</div>
+<div class="art"><img src="assets/hero.jpg" srcset="assets/hero-600.jpg 600w, assets/hero.jpg 1000w" sizes="(max-width: 760px) 92vw, 420px" width="1000" height="1000" alt="The Gaia monogram, a G above three waves, over rippling sage-green water"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
