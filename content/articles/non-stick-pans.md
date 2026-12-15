@@ -7,6 +7,11 @@ published: 2026-12-08
 image_alt: Stainless steel pots and pans on a kitchen shelf
 image_credit: Photo by Adam Dachis on Unsplash
 image_credit_url: https://unsplash.com/photos/gray-stainless-steel-cookwares-in-kitchen-W1BG159xt5Q
+glance: Strong | Overheating a non-stick pan can release fumes that cause polymer fume fever, a flu-like illness.
+glance: Strong | PFOA, once used to make non-stick coatings, is classed as carcinogenic to humans and banned in the EU.
+glance: Mixed | Chemicals moving from coated pans into food: some studies find migration, especially at high heat; others find none.
+glance: Emerging | Scratched coatings shedding plastic particles: based mainly on a single 2022 study.
+glance: Mixed | Stainless steel releases some nickel and chromium, mostly when new and with long, acidic cooking, and less with use.
 ---
 You can buy the healthiest food on the market, but if you're cooking it in a toxic pan, you're wasting your money. Non-stick pans are one of the most common sources in your kitchen of potential PFAS exposure. Replacing your worn non-stick pans with cast iron or stainless steel can reduce this unnecessary daily chemical exposure.
 

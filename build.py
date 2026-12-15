@@ -54,6 +54,10 @@ def parse(path):
         if ': ' not in line:
             continue
         key, val = line.split(': ', 1)
+        if key == 'glance':  # glance: Strong|Mixed|Emerging|Limited | takeaway
+            lvl, _, what = val.partition('|')
+            meta.setdefault('glance', []).append((lvl.strip(), what.strip()))
+            continue
         if key == 'update':  # update: YYYY-MM-DD | what changed and why
             when, _, what = val.partition('|')
             updates.append((when.strip(), what.strip()))
@@ -131,11 +135,11 @@ def nice_date(iso):
 
 # ---------- page shell ----------
 
-def page(*, title, description, body, path, depth, current='', extra_head=''):
+def page(*, title, description, body, path, depth, current='', extra_head='', share='site', kind='website'):
     up = '../' * depth
     full_title = title if title == SITE['name'] else f'{title} | {SITE["name"]}'
     canonical = f'<link rel="canonical" href="{SITE["site_url"].rstrip("/")}/{path}">' if SITE['site_url'] else ''
-    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('About', 'about.html', 'about'), ('Newsletter', 'index.html#newsletter', 'news')]
+    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('Decoder', 'decoder.html', 'decoder'), ('About', 'about.html', 'about')]
     nav_html = ''.join(f'<a href="{up}{href}"{" aria-current=page" if key == current else ""}>{label}</a>' for label, href, key in nav)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -143,12 +147,17 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
-<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition, each with its full list of sources, and can sign up to a newsletter. Calm sage and olive botanical design, like a pressed-plant journal.">
+<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition with evidence ratings and full source lists, search a tagged research library, paste product labels into an ingredient decoder, and sign up to a newsletter. Calm sage and olive design with rippling-water imagery.">
 <meta name="description" content="{html.escape(description)}">
 {canonical}
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
+<meta property="og:type" content="{kind}">
+<meta property="og:image" content="{share_url(share, up)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{share_url(share, up)}">
 <meta name="theme-color" content="#4c583e">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 {FONTS}
@@ -166,12 +175,20 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fbrand">{WORDMARK}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
-<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
+<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}decoder.html">Label decoder</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
 </html>
 '''
+
+
+def share_url(name, up):
+    """Share images need a full web address; until site_url is set they fall back to a relative path."""
+    if not (ROOT / 'assets' / 'share' / f'{name}.jpg').exists():
+        name = 'site'
+    rel = f'assets/share/{name}.jpg'
+    return f"{SITE['site_url'].rstrip('/')}/{rel}" if SITE['site_url'] else f'{up}{rel}'
 
 
 def image_info(a):
@@ -213,6 +230,26 @@ SIGNUP = '''<section class="band alt" id="newsletter"><div class="wrap sign">
 <p class="note" role="status"></p>
 </form>
 </div></section>'''
+
+
+GLANCE_LEVELS = {
+    'Strong': 'Consistent findings from several studies, reviews or official bodies.',
+    'Mixed': 'Studies disagree, or the effect depends on how something is used.',
+    'Emerging': 'Early, small or single studies, or a question not yet measured.',
+    'Limited': 'Little good evidence for the claim.',
+}
+
+
+def glance_box(a):
+    note = '<p class="glance-note">Every claim in this article comes from a source listed at the end, and I update articles as the research moves on.</p>'
+    if not a.get('glance'):
+        return f'<div class="evidence">{ICONS["source"]}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>'
+    items = ''.join(f'<li><span class="ev {lvl.lower()}" title="{html.escape(GLANCE_LEVELS.get(lvl, ""))}">{html.escape(lvl)}</span><span>{inline(w)}</span></li>' for lvl, w in a['glance'])
+    key = ''.join(f'<span><b class="ev {k.lower()}">{k}</b> {html.escape(v)}</span>' for k, v in GLANCE_LEVELS.items())
+    return f'''<aside class="glance" aria-labelledby="glance-h"><h2 id="glance-h">Evidence at a glance</h2>
+<ul>{items}</ul>
+<details class="glance-key"><summary>What the labels mean</summary><div>{key}</div></details>
+{note}</aside>'''
 
 
 # ---------- research library ----------
@@ -267,7 +304,65 @@ def write_research(articles):
     (OUT / 'research.html').write_text(page(
         title='Research library',
         description=f'Every source behind every Gaia article: {len(cat)} studies, reviews, regulator reports and more, tagged by topic and type.',
-        body=body, path='research', depth=0, current='research'))
+        body=body, path='research', depth=0, current='research', share='research'))
+
+
+# ---------- label decoder ----------
+
+DECODER_EXAMPLES = [
+    ('Everyday liquid detergent', 'Aqua, Sodium Laureth Sulfate, C12-15 Pareth-7, Sodium Citrate, Parfum, Optical Brightener, Benzisothiazolinone, Methylisothiazolinone, Limonene, Linalool, Colorant'),
+    ('Fragrance-free detergent', 'Water, Sodium Coco Sulfate, Sodium Carbonate, Sodium Citrate, Glycerin, Sodium Percarbonate'),
+    ('Fabric softener', 'Aqua, Dialkyl Ester Ammonium Methosulfate, Esterquat, Parfum, Formic Acid, Colorant, Benzisothiazolinone, Hexyl Cinnamal, Linalool'),
+    ('Bag of crisps', 'Potatoes, Sunflower Oil (30%), Rapeseed Oil, Salt, Flavouring'),
+    ('Frying pan box', 'Aluminium body with PTFE non-stick coating. PFOA-free. Stainless steel handle. Suitable for all hobs.'),
+]
+
+
+def write_decoder(articles):
+    by_slug = {a['slug']: a for a in articles}
+    entries = json.loads((ROOT / 'content' / 'decoder.json').read_text())
+    for e in entries:
+        a = by_slug.get(e['article'])
+        e['href'] = f"articles/{e['article']}.html#{slugify(e['section'])}"
+        e['articleTitle'] = a['title'] if a else e['article']
+    data = json.dumps(entries, ensure_ascii=False).replace('</', '<\\/')
+    examples = ''.join(f'<button type="button" class="chip ex" data-example="{html.escape(v)}">{html.escape(k)}</button>' for k, v in DECODER_EXAMPLES)
+    legend = [('watch', 'Worth watching', 'Gaia\'s articles flag a real concern.'),
+              ('allergen', 'Known allergen', 'Must be named on labels; can trigger skin allergy.'),
+              ('aware', 'Good to know', 'Context worth understanding, rather than a red flag.'),
+              ('good', 'Gentler choice', 'An option Gaia suggests.')]
+    legend_html = ''.join(f'<li><span class="lvl {k}">{n}</span>{d}</li>' for k, n, d in legend)
+    body = f'''<header class="article-head"><div class="wrap"><div class="inner">
+<h1>Label decoder</h1>
+<p class="dek">Paste the ingredients from a laundry product, a food packet or a cookware box. The decoder highlights anything Gaia has written about, explains it in plain English, and links you to the research.</p>
+</div></div></header>
+<section class="band decoder" id="decoder"><div class="wrap dec-grid">
+<div class="dec-input">
+<label for="dec-text" class="dec-label">Ingredients or label text</label>
+<textarea id="dec-text" rows="7" placeholder="e.g. Aqua, Sodium Laureth Sulfate, Parfum, Limonene…" spellcheck="false"></textarea>
+<div class="chips ex-row"><b>Try an example</b>{examples}</div>
+<p class="ex-note">Examples are typical labels written for illustration, not specific brands.</p>
+<ul class="legend">{legend_html}</ul>
+</div>
+<div class="dec-out" aria-live="polite">
+<div id="dec-empty" class="dec-empty"><p><strong>Paste a label to begin,</strong> or try one of the examples.</p><p>Everything runs in your browser. Nothing you paste is sent anywhere.</p></div>
+<div id="dec-results" hidden>
+<h2 class="dec-h">Your label</h2>
+<p class="dec-summary" id="dec-summary"></p>
+<div class="dec-label-view" id="dec-view"></div>
+<h2 class="dec-h">What Gaia has found</h2>
+<ol class="dec-cards" id="dec-cards"></ol>
+<p class="dec-none" id="dec-none" hidden>Nothing here matches the ingredients Gaia has written about yet. That isn't a safety verdict: it just means none of these are covered in the articles so far.</p>
+</div>
+</div>
+</div>
+<div class="wrap"><p class="disclaimer dec-disc">The decoder only knows what's printed on the label and what Gaia's articles cover. It doesn't judge whether a product is safe, and a single word like "parfum" can stand for many undisclosed ingredients. If you have an allergy or a skin condition, check with your GP or pharmacist.</p></div>
+</section>
+<script type="application/json" id="decoder-data">{data}</script>'''
+    (OUT / 'decoder.html').write_text(page(
+        title='Label decoder',
+        description='Paste the ingredients from a detergent, food packet or cookware box and see what Gaia\'s research says about each one.',
+        body=body, path='decoder', depth=0, current='decoder', share='decoder'))
 
 
 # ---------- build ----------
@@ -335,7 +430,7 @@ def build():
 </div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
-<div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
+{glance_box(a)}
 {a['html']}
 {history}
 <details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} references</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>
@@ -347,7 +442,7 @@ def build():
 <div class="cards">{''.join(card(o, '../') for o in others)}</div></div></section>'''
         ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
         (OUT / 'articles' / f'{a["slug"]}.html').write_text(
-            page(title=a['title'], description=a['description'], body=body, path=f'articles/{a["slug"]}', depth=1, current='articles', extra_head=ld))
+            page(title=a['title'], description=a['description'], body=body, path=f'articles/{a["slug"]}', depth=1, current='articles', extra_head=ld, share=a['slug'], kind='article'))
 
     # articles index
     body = f'''<header class="article-head"><div class="wrap"><div class="inner">
@@ -374,11 +469,18 @@ def build():
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
 <section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><div class="principles">{p_html}</div></div></section>
-{SIGNUP.replace('band alt', 'band')}'''
+<section class="band promo"><div class="wrap promo-grid">
+<div><h2>Not sure what's on the label?</h2><p>Paste the ingredients from your detergent, a food packet or a new pan, and the label decoder explains what each one is and what the research says.</p></div>
+<a class="btn" href="decoder.html">Try the label decoder</a>
+</div></section>
+{SIGNUP.replace('band alt', 'band alt')}'''
     (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['tagline'], body=body, path='', depth=0))
 
     # research library
     write_research(articles)
+
+    # label decoder
+    write_decoder(articles)
 
     # about
     about = (ROOT / 'content' / 'about.md').read_text()

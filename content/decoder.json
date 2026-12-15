@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Fragrance (parfum)",
+    "match": "\\b(fragrances?|parfum|perfumes?|aromas?)\\b(?![- ]free)",
+    "level": "watch",
+    "note": "A blend of many compounds listed under one word. Fragrance is the best-evidenced concern in laundry products: contact allergy to fragrance ingredients affects an estimated 1–3% of people in Europe and about 16% of people with eczema. Phthalates can also sit undisclosed inside it.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Limonene and linalool",
+    "match": "\\b(d-)?limonene\\b|\\blinalool\\b",
+    "level": "allergen",
+    "note": "Two of the 26 fragrance allergens that must be named on the label. Common in essential oils, and they turn into stronger allergens as they oxidise in air, so \"natural\" doesn't mean allergy-free.",
+    "article": "dirty-laundry",
+    "section": "Greenwashing"
+  },
+  {
+    "name": "Isothiazolinone preservatives",
+    "match": "\\b(methyl)?(chloro)?isothiazolinone\\b|\\bbenzisothiazolinone\\b|\\bMCI\\b|\\bMIT\\b|\\bBIT\\b",
+    "level": "watch",
+    "note": "Preservatives used in liquid detergents. Methylisothiazolinone is a known skin sensitiser: an EU scientific committee found no safe level in leave-on cosmetics, and in one US analysis it was the most common allergen in detergents labelled \"baby safe\" or \"free and gentle\".",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Formaldehyde-releasing preservative",
+    "match": "\\bformaldehyde\\b|\\bdmdm hydantoin\\b|\\bbronopol\\b|2-bromo-2-nitropropane|\\b(imidazolidinyl|diazolidinyl) urea\\b|\\bquaternium-15\\b|\\bsodium hydroxymethylglycinate\\b",
+    "level": "watch",
+    "note": "Some preservatives in liquid detergents work by slowly releasing formaldehyde, a known skin sensitiser.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Ethoxylated surfactants (\"laureth\", PEG)",
+    "match": "\\blaureth\\b|\\bSLES\\b|\\bPEG-?\\d*\\b|\\bethoxylated\\b|\\bpareth\\b|\\bC\\d{2}-\\d{2}\\s*(alcohol|pareth)[- ]?\\d*\\b|alcohol ethoxylates?",
+    "level": "watch",
+    "note": "Cleaning agents made by a process (ethoxylation) that can leave traces of 1,4-dioxane, which won't appear on the label. It's classed as possibly or likely carcinogenic, mainly from animal studies, and penetrates skin poorly. The bigger worry may be drinking water rather than clothes.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Sodium lauryl sulfate (SLS)",
+    "match": "\\bsodium lauryl sulfate\\b|\\bsodium lauryl sulphate\\b|\\bSLS\\b",
+    "level": "aware",
+    "note": "Not ethoxylated, so not a 1,4-dioxane concern, but a well-known skin irritant.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Quats (fabric softening agents)",
+    "match": "\\bquaternium(?!-15)\\b|\\bbenzalkonium\\b|\\bcetrimonium\\b|\\besterquats?\\b|quaternary ammonium|\\bdi(tallow|alkyl|hydrogenated tallow)\\w*\\b|\\bcationic\\b",
+    "level": "watch",
+    "note": "Softeners coat fibres in quaternary ammonium compounds. They often reduce absorbency (a problem with towels), and some are linked to asthma and skin reactions, mostly in people exposed to disinfectants at work.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Optical brighteners",
+    "match": "optical brighteners?|fluorescent (brighteners?|whitening agents?)|\\bFWA\\b|distyrylbiphenyl|stilbene|\\bbrighteners?\\b",
+    "level": "aware",
+    "note": "They make fabric look whiter without making it cleaner. The health case against them is weak; the stronger arguments are that they're cosmetic, stay on the fabric and are poorly biodegradable.",
+    "article": "dirty-laundry",
+    "section": "What's in conventional laundry products"
+  },
+  {
+    "name": "Chlorine bleach",
+    "match": "sodium hypochlorite|chlorine bleach|\\bhypochlorite\\b",
+    "level": "watch",
+    "note": "Never mix with vinegar: together they release toxic chlorine gas. For whites and stains, oxygen bleach is the gentler option.",
+    "article": "dirty-laundry",
+    "section": "Kitchen swaps"
+  },
+  {
+    "name": "Synthetic dyes",
+    "match": "\\b(dyes?|colou?rants?)\\b|\\bCI\\s?\\d{5}\\b",
+    "level": "aware",
+    "note": "Added for colour only. Gaia's tip: check for artificial dyes on the label and skip them where you can.",
+    "article": "dirty-laundry",
+    "section": "Top tips"
+  },
+  {
+    "name": "Oxygen bleach (sodium percarbonate)",
+    "match": "sodium percarbonate|oxygen bleach|\\bpercarbonate\\b",
+    "level": "good",
+    "note": "Releases hydrogen peroxide in water. Gaia's suggested alternative to chlorine bleach for whites and stains.",
+    "article": "dirty-laundry",
+    "section": "Top tips"
+  },
+  {
+    "name": "Washing soda or baking soda",
+    "match": "sodium carbonate|washing soda|sodium bicarbonate|baking soda|bicarbonate of soda",
+    "level": "good",
+    "note": "Traditional laundry helpers. Half a cup of baking soda in a hot wash helps deodorise, but don't add it together with vinegar, as they cancel each other out.",
+    "article": "dirty-laundry",
+    "section": "Kitchen swaps"
+  },
+  {
+    "name": "Refined seed oil",
+    "match": "\\b(rapeseed|canola|sunflower|soya ?bean|soybean|soy|corn|maize|cottonseed|grapeseed|rice bran|safflower)( seed)? oils?\\b|\\bvegetable oils?\\b",
+    "level": "aware",
+    "note": "Usually solvent-extracted and refined at high temperatures, which strips beneficial compounds and can create contaminants. The bigger issue is how much we eat in ultra-processed food and repeated high-heat frying, not the seed itself.",
+    "article": "seed-oils",
+    "section": "The problem is processing"
+  },
+  {
+    "name": "Palm oil",
+    "match": "\\bpalm( kernel)? (oil|fat)s?\\b|\\bpalm olein\\b",
+    "level": "aware",
+    "note": "A fruit oil, but refined in much the same way as seed oils. EFSA found the highest levels of refining contaminants in palm oils and fats.",
+    "article": "seed-oils",
+    "section": "The problem is processing"
+  },
+  {
+    "name": "Hydrogenated fat",
+    "match": "(partially )?hydrogenated|\\btrans fats?\\b",
+    "level": "watch",
+    "note": "Partial hydrogenation created artificial trans fats, which raise LDL and lower HDL cholesterol. This is why the old \"heart healthy\" margarines weren't.",
+    "article": "seed-oils",
+    "section": "Why were these products stamped “heart healthy”?"
+  },
+  {
+    "name": "Extra-virgin olive oil",
+    "match": "extra[- ]virgin olive oil|\\bEVOO\\b",
+    "level": "good",
+    "note": "Mostly monounsaturated fat with antioxidant compounds. In heating tests it produced the fewest harmful compounds of the common cooking oils.",
+    "article": "seed-oils",
+    "section": "Cold-pressing"
+  },
+  {
+    "name": "Coconut oil",
+    "match": "\\bcoconut oil\\b",
+    "level": "aware",
+    "note": "Very stable under heat, but a meta-analysis found it raised LDL cholesterol more than non-tropical vegetable oils. An occasional choice rather than a health food.",
+    "article": "seed-oils",
+    "section": "So what should we cook with?"
+  },
+  {
+    "name": "PTFE (Teflon) coating",
+    "match": "\\bPTFE\\b|\\bteflon\\b|polytetrafluoroethylene|\\bfluoropolymers?\\b",
+    "level": "watch",
+    "note": "The fluoropolymer behind most non-stick pans and part of the PFAS family. It can release fumes when overheated, and worn or scratched coatings can shed particles.",
+    "article": "non-stick-pans",
+    "section": "What is in non-stick pans?"
+  },
+  {
+    "name": "\"PFOA-free\"",
+    "match": "PFOA[- ]free",
+    "level": "aware",
+    "note": "PFOA has been phased out and banned in the EU since 2020, so this label says little. PFOA-free doesn't mean PFAS-free: some replacement chemicals have raised their own concerns. Look for \"PFAS-free\" instead.",
+    "article": "non-stick-pans",
+    "section": "What is in non-stick pans?"
+  },
+  {
+    "name": "PFOA, GenX and other PFAS",
+    "match": "\\bPFOA\\b(?![- ]free)|\\bPFAS\\b(?![- ]free)|\\bGenX\\b|perfluoro\\w*",
+    "level": "watch",
+    "note": "\"Forever chemicals\" that persist in the environment and the body. The WHO's cancer agency classified PFOA as carcinogenic to humans in 2023, and some PFAS cross the placenta.",
+    "article": "non-stick-pans",
+    "section": "What is in non-stick pans?"
+  },
+  {
+    "name": "\"PFAS-free\"",
+    "match": "PFAS[- ]free",
+    "level": "good",
+    "note": "The label to look for if you want to avoid the whole fluorinated chemical family, not just PFOA.",
+    "article": "non-stick-pans",
+    "section": "Practical swaps"
+  },
+  {
+    "name": "Ceramic non-stick coating",
+    "match": "ceramic (non-?stick|coating|coated)|sol-gel",
+    "level": "aware",
+    "note": "Often marketed as the safe swap for Teflon. Gaia is more cautious about ceramic coatings; an article on the research is coming.",
+    "article": "non-stick-pans",
+    "section": "Better cookware choices"
+  },
+  {
+    "name": "Stainless steel",
+    "match": "stainless steel|\\b18/(8|10|0)\\b",
+    "level": "good",
+    "note": "Durable and versatile. It can release small amounts of nickel and chromium, mostly when new and with long, acidic cooking, and this falls after a few uses. Use enamelled cast iron for tomato sauces if you're nickel-sensitive.",
+    "article": "non-stick-pans",
+    "section": "Better cookware choices"
+  },
+  {
+    "name": "Cast iron",
+    "match": "(enamell?ed )?cast[- ]iron",
+    "level": "good",
+    "note": "No synthetic coating, and naturally non-stick once seasoned. Enamelled cast iron is the better choice for acidic dishes.",
+    "article": "non-stick-pans",
+    "section": "Better cookware choices"
+  }
+]

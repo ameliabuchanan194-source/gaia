@@ -7,6 +7,11 @@ published: 2026-12-08
 image_alt: Laundry drying on a clothesline in the sun
 image_credit: Photo by Charlie Charoenwattana on Unsplash
 image_credit_url: https://unsplash.com/photos/laundry-is-drying-on-a-clothesline-outdoors-AJlCQ68ibrY
+glance: Strong | Fragrance is the best-evidenced cause of allergy from laundry products, especially for people with eczema.
+glance: Strong | Allergy to laundry detergent itself is less common than most people think, at under 1%.
+glance: Mixed | Whether the quats in fabric softeners contribute to asthma is still debated.
+glance: Emerging | How much of our phthalate exposure comes from laundry hasn't been measured.
+glance: Limited | There is little evidence that residue left on clothes causes cancer or hormone harm.
 ---
 What we wash our clothes and sheets in stays in the fabric and sits against our skin, our largest organ, day and night. Detergent residue left on clothes and linens can irritate the skin and can make existing eczema worse in susceptible people. For most people the risk is small, but laundry is a cheap, easy place to cut unnecessary exposure. The ingredients people worry about most often do the least to get clothes clean.
 
