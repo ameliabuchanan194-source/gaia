@@ -61,7 +61,7 @@ In my kitchen, stainless steel does most of the work. But stainless steel contai
 - Replace scratched, peeling, or heavily worn non-stick pans.
 - Never preheat an empty non-stick pan on high heat.
 - Avoid using non-stick cookware above medium-high heat.
-- Use wooden, silicone, or plastic utensils rather than metal utensils on coated pans.
+- Use wooden utensils rather than metal ones on coated pans.
 - Choose cast iron, stainless steel, or ceramic for most everyday cooking.
 - Use enamelled cast iron or ceramic for long-cooked acidic foods.
 - Season cast iron properly to create a durable, naturally non-stick surface.
