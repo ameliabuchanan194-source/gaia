@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text())
 WORDMARK = (ROOT / 'assets' / 'wordmark.svg').read_text().replace('<svg ', '<svg class="wordmark" aria-hidden="true" focusable="false" ', 1)
+WAVES = (ROOT / 'assets' / 'waves.svg').read_text().replace('<svg ', '<svg class="waves" aria-hidden="true" focusable="false" ', 1)
 MONOGRAM = (ROOT / 'assets' / 'monogram.svg').read_text().replace('<svg ', '<svg class="monogram" aria-hidden="true" focusable="false" ', 1)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -40,30 +41,6 @@ ICONS = {
 }
 
 
-def sprig():
-    """The hero illustration: a pressed olive sprig on a sage disc."""
-    leaves = [
-        # (x, y, angle, scale) along the stem
-        (196, 330, -128, 1.05), (214, 300, -40, 1.0), (188, 282, -140, .95), (226, 254, -30, 1.0),
-        (198, 232, -150, .92), (242, 208, -24, .95), (214, 186, -152, .88), (258, 168, -20, .9),
-        (234, 146, -160, .82), (270, 128, -26, .8), (262, 104, -70, .72),
-    ]
-    use = ''.join(f'<use href="#lf" transform="translate({x} {y}) rotate({a}) scale({s})"/>' for x, y, a, s in leaves)
-    return f'''<svg viewBox="0 0 440 440" role="img" aria-label="A pressed olive sprig">
-<defs>
-<radialGradient id="disc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--paper-2)"/></radialGradient>
-<linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--olive)"/><stop offset=".6" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".85"/></linearGradient>
-<radialGradient id="fruit" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--deep)"/></radialGradient>
-<g id="lf"><path d="M0 0C20-13 62-14 92 0C62 14 20 13 0 0z" fill="url(#lg)"/><path d="M4 0C30-1 60-1 88 0" stroke="var(--bg)" stroke-opacity=".55" stroke-width="1.3" fill="none"/></g>
-</defs>
-<circle cx="220" cy="220" r="196" fill="url(#disc)"/>
-<ellipse cx="226" cy="392" rx="120" ry="12" fill="var(--deep)" opacity=".08"/>
-<path d="M180 380C196 320 214 270 236 220S268 140 266 92" stroke="var(--olive)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-{use}
-<ellipse cx="203" cy="262" rx="11" ry="14" fill="url(#fruit)" transform="rotate(-18 203 262)"/>
-<ellipse cx="244" cy="190" rx="10" ry="13" fill="url(#fruit)" transform="rotate(14 244 190)"/>
-<ellipse cx="226" cy="166" rx="8" ry="10.5" fill="url(#fruit)" transform="rotate(-10 226 166)"/>
-</svg>'''
 
 
 # ---------- content ----------
@@ -278,7 +255,7 @@ def build():
     body = f'''<section class="hero"><div class="wrap">
 <div><h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1><p class="lede">{html.escape(SITE['tagline'])}</p>
 <div class="row"><a class="btn" href="articles/index.html">Read the articles</a><a class="btn ghost" href="#newsletter">Get the newsletter</a></div></div>
-<div class="art">{sprig()}</div>
+<div class="art">{WAVES}</div>
 </div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
