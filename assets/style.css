@@ -147,3 +147,57 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .foot p{margin:0;max-width:56ch}
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 .foot a{color:var(--muted)}
+
+/* research library */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0;max-width:900px}
+.stats div{background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats dt{font-size:13px;color:var(--muted)}
+.stats dd{margin:2px 0 0;font:600 clamp(28px,3.4vw,38px)/1.1 var(--serif);color:var(--deep);white-space:nowrap}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.controls,.lib-list,.empty,.method{max-width:1000px}
+.controls{display:grid;gap:16px;margin-bottom:24px}
+.search input{width:100%;min-height:50px;font:16px var(--sans);padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.search input:focus{outline:2px solid var(--olive);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips b{font:600 18px var(--serif);color:var(--deep);margin-right:6px;min-width:44px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px var(--sans);cursor:pointer}
+.chip span{color:var(--muted);font-size:12px;margin-left:2px}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.8}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.bar p{margin:0;font-size:15px;color:var(--muted)}
+.sort{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.sort select{min-height:40px;font:15px var(--sans);border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.btn.small{min-height:40px;padding:0 16px;font-size:14px}
+.lib-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.src[hidden]{display:none}
+.src-title{margin:0 0 8px;font-size:16px;line-height:1.45;color:var(--ink)}
+.src-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.badge{font-size:12px;font-weight:500;background:var(--olive);color:var(--bg);border-radius:999px;padding:2px 10px}
+.yr{font-size:13px;color:var(--muted);margin-right:4px}
+.tag{font-size:12px;background:var(--paper);color:var(--deep);border-radius:999px;padding:2px 10px}
+.cited{margin:0;font-size:13px;color:var(--muted)}
+.src-link{font-size:13px;white-space:nowrap;align-self:start;padding-top:2px}
+@media(max-width:600px){.src{grid-template-columns:1fr}.src-link{order:3}}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+.method{font-size:13px;color:var(--muted);margin-top:28px;max-width:68ch}
+.lib-link{font-size:14px;margin:1em 0 0}
+
+/* update history */
+.history{margin-top:2.6em;border-top:1px solid var(--line);padding-top:1.4em}
+.history h2{margin-top:0}
+.hist-intro{color:var(--muted);font-size:15px}
+.timeline{list-style:none;margin:0 0 1em;padding:0 0 0 22px;border-left:2px solid var(--paper-2)}
+.timeline li{position:relative;margin:0 0 1.1em;padding-left:4px}
+.timeline li::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--olive)}
+.timeline li:first-child::before{background:var(--olive)}
+.timeline .v{font:600 20px var(--serif);color:var(--deep)}
+.timeline time{font-size:13px;color:var(--muted);margin-left:6px}
+.timeline p{margin:.2em 0 0;font-size:15px}
+.hist-git{font-size:14px;color:var(--muted)}
+.card .meta .upd{color:var(--olive);font-weight:500}
+.topic-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;color:var(--muted)}
+.topic-row a.tag{text-decoration:none}
+.topic-row a.tag:hover{background:var(--paper-2)}

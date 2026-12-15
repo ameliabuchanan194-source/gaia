@@ -21,6 +21,8 @@ import re
 import shutil
 from datetime import date
 
+import research
+
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text())
@@ -47,7 +49,21 @@ ICONS = {
 def parse(path):
     text = path.read_text()
     m = re.match(r'---\n(.*?)\n---\n(.*)', text, re.S)
-    meta = dict(line.split(': ', 1) for line in m.group(1).splitlines() if ': ' in line)
+    meta, updates = {}, []
+    for line in m.group(1).splitlines():
+        if ': ' not in line:
+            continue
+        key, val = line.split(': ', 1)
+        if key == 'update':  # update: YYYY-MM-DD | what changed and why
+            when, _, what = val.partition('|')
+            updates.append((when.strip(), what.strip()))
+        else:
+            meta[key] = val
+    updates.sort(reverse=True)
+    meta['updates'] = updates
+    meta['version'] = len(updates) + 1
+    if updates:
+        meta['updated'] = updates[0][0]
     body, _, sources = m.group(2).partition('\n## Sources\n')
     meta['body'] = body.strip()
     meta['sources'] = [s[2:].strip() for s in sources.strip().splitlines() if s.startswith('- ')]
@@ -119,7 +135,7 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
     up = '../' * depth
     full_title = title if title == SITE['name'] else f'{title} | {SITE["name"]}'
     canonical = f'<link rel="canonical" href="{SITE["site_url"].rstrip("/")}/{path}">' if SITE['site_url'] else ''
-    nav = [('Articles', 'articles/index.html', 'articles'), ('About', 'about.html', 'about'), ('Newsletter', 'index.html#newsletter', 'news')]
+    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('About', 'about.html', 'about'), ('Newsletter', 'index.html#newsletter', 'news')]
     nav_html = ''.join(f'<a href="{up}{href}"{" aria-current=page" if key == current else ""}>{label}</a>' for label, href, key in nav)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -150,7 +166,7 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fbrand">{WORDMARK}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
-<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
+<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
@@ -181,7 +197,7 @@ def card(a, up):
 {pic}<div class="card-body"><span class="cat">{html.escape(a['category'])}</span>
 <h3>{html.escape(a['title'])}</h3>
 <p>{html.escape(a['description'])}</p>
-<div class="meta"><span>{a['minutes']} min read</span><span>{len(a['sources'])} sources</span></div>
+<div class="meta"><span>{a['minutes']} min read</span><span>{len(a['sources'])} sources</span>{f'<span class="upd">Updated {nice_date(a["updated"])}</span>' if a.get('updated') else ''}</div>
 </div></a>'''
 
 
@@ -197,6 +213,61 @@ SIGNUP = '''<section class="band alt" id="newsletter"><div class="wrap sign">
 <p class="note" role="status"></p>
 </form>
 </div></section>'''
+
+
+# ---------- research library ----------
+
+def write_research(articles):
+    cat = research.build_catalogue(articles)
+    topics = {}
+    types = {}
+    for r in cat:
+        for tp in r['topics']:
+            topics[tp] = topics.get(tp, 0) + 1
+        types[r['type']] = types.get(r['type'], 0) + 1
+    topic_order = sorted(topics, key=lambda k: (k == 'General', -topics[k], k))
+    type_order = [k for k in research.TYPE_ORDER if k in types]
+    years = [r['year'] for r in cat if r['year']]
+    papers = types.get('Research paper', 0) + types.get('Review', 0)
+    def chip(group, name, n):
+        return f'<button type="button" class="chip" data-{group}="{html.escape(name)}" aria-pressed="false">{html.escape(name)} <span>{n}</span></button>'
+    rows = []
+    for r in cat:
+        link = ''
+        if r['url']:
+            host = re.sub(r'^www\.', '', r['url'].split('/')[2])
+            link = f'<a class="src-link" href="{html.escape(r["url"])}" rel="noopener">{html.escape(host)}&nbsp;↗</a>'
+        cited = ', '.join(f'<a href="articles/{c["slug"]}.html">{html.escape(c["title"])}</a>' for c in r['cited'])
+        tags = ''.join(f'<span class="tag">{html.escape(tp)}</span>' for tp in r['topics'])
+        year = f'<span class="yr">{r["year"]}</span>' if r['year'] else ''
+        search_text = ' '.join([r['text'], r['type'], ' '.join(r['topics']), ' '.join(c['title'] for c in r['cited'])]).lower()
+        rows.append(f'''<li class="src" data-topics="{html.escape('|'.join(r['topics']))}" data-type="{html.escape(r['type'])}" data-year="{r['year'] or 0}" data-text="{html.escape(search_text)}">
+<div class="src-main"><p class="src-title">{inline(r['text'])}</p>
+<div class="src-meta"><span class="badge">{html.escape(r['type'])}</span>{year}{tags}</div>
+<p class="cited">Cited in {cited}</p></div>{link}</li>''')
+    body = f'''<header class="article-head"><div class="wrap"><div class="inner">
+<h1>Research library</h1>
+<p class="dek">Every source behind every Gaia article, in one place: {len(cat)} references across {len(articles)} articles, tagged by topic and type. Search it, filter it, and read the originals.</p>
+</div>
+<dl class="stats"><div><dt>Sources</dt><dd>{len(cat)}</dd></div><div><dt>Studies and reviews</dt><dd>{papers}</dd></div><div><dt>Regulators and official bodies</dt><dd>{types.get('Regulator & official', 0)}</dd></div><div><dt>Years covered</dt><dd>{min(years)}–{max(years)}</dd></div></dl>
+</div></header>
+<section class="band lib"><div class="wrap">
+<div class="controls">
+<label class="search"><span class="skip">Search the library</span><input id="lib-q" type="search" placeholder="Search by author, organisation, chemical or article" autocomplete="off"></label>
+<div class="chips" role="group" aria-label="Filter by topic"><b>Topic</b>{''.join(chip('topic', k, topics[k]) for k in topic_order)}</div>
+<div class="chips" role="group" aria-label="Filter by type"><b>Type</b>{''.join(chip('type', k, types[k]) for k in type_order)}</div>
+<div class="bar"><p id="lib-count" role="status">Showing all {len(cat)} sources</p>
+<label class="sort">Sort <select id="lib-sort"><option value="az">A to Z</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
+<button type="button" class="btn ghost small" id="lib-clear" hidden>Clear filters</button></div>
+</div>
+<ol class="lib-list" id="lib-list">{''.join(rows)}</ol>
+<p class="empty" id="lib-empty" hidden>No sources match those filters. Try fewer filters or a different word.</p>
+<p class="method">How tagging works: topics and types are assigned by simple, published rules (keywords in each citation and the kind of website it links to), so the same source is always tagged the same way. <a href="{SITE.get('repo', '')}/blob/main/research.py" rel="noopener">See the rules on GitHub&nbsp;↗</a></p>
+</div></section>'''
+    (OUT / 'research.html').write_text(page(
+        title='Research library',
+        description=f'Every source behind every Gaia article: {len(cat)} studies, reviews, regulator reports and more, tagged by topic and type.',
+        body=body, path='research', depth=0, current='research'))
 
 
 # ---------- build ----------
@@ -226,6 +297,22 @@ def build():
         toc = ''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in a['toc'])
         sources = ''.join(source_item(s) for s in a['sources'])
         updated = f'<span>Updated {nice_date(a["updated"])}</span>' if a.get('updated') else ''
+        version = f'<span><a href="#history">Version {a["version"]}</a></span>'
+        tcount = {}
+        for s in a['sources']:
+            for tp in research.topics_for(s):
+                if tp != 'General':
+                    tcount[tp] = tcount.get(tp, 0) + 1
+        top = sorted(tcount, key=lambda k: -tcount[k])[:5]
+        topic_links = ('<span class="topic-row">Explore these topics in the library: ' + ''.join(
+            f'<a class="tag" href="../research.html#topic-{slugify(tp)}">{html.escape(tp)}</a>' for tp in top) + '</span>') if top else ''
+        steps = [(f'Version {a["version"] - i}', d, inline(w)) for i, (d, w) in enumerate(a['updates'])]
+        steps.append(('Version 1', a['published'], 'First published.'))
+        timeline = ''.join(f'<li><span class="v">{v}</span> <time datetime="{d}">{nice_date(d)}</time><p>{w}</p></li>' for v, d, w in steps)
+        git = f'<p class="hist-git">Every edit to this article, however small, is public: <a href="{SITE["repo"]}/commits/main/content/articles/{a["slug"]}.md" rel="noopener">see the full edit history on GitHub&nbsp;↗</a></p>' if SITE.get('repo') else ''
+        history = f'''<section class="history" id="history"><h2>Update history</h2>
+<p class="hist-intro">Research moves on, so I revise articles when the evidence changes and log each revision here.</p>
+<ol class="timeline">{timeline}</ol>{git}</section>'''
         schema = {
             '@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'],
             'description': a['description'], 'datePublished': a['published'],
@@ -244,16 +331,17 @@ def build():
 <div class="crumb"><a href="index.html">Articles</a> · {html.escape(a['category'])}</div>
 <h1>{html.escape(a['title'])}</h1>
 <p class="dek">{html.escape(a['description'])}</p>
-<div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} sources</a></span></div>
+<div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}{version}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} sources</a></span></div>
 </div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
 <div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
 {a['html']}
-<details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} references</span></summary><ol>{sources}</ol></details>
+{history}
+<details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} references</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>
 <p class="disclaimer">This article is for education, not medical advice. If you have a health condition, are pregnant or are making changes for a baby, talk to your GP or a qualified practitioner.</p>
 </article>
-<aside class="toc" aria-label="On this page"><b>On this page</b>{toc}<a href="#sources">Sources</a></aside>
+<aside class="toc" aria-label="On this page"><b>On this page</b>{toc}<a href="#history">Update history</a><a href="#sources">Sources</a></aside>
 </div>
 <section class="band alt"><div class="wrap"><div class="head"><h2>Keep reading</h2></div>
 <div class="cards">{''.join(card(o, '../') for o in others)}</div></div></section>'''
@@ -285,9 +373,12 @@ def build():
 </div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
-<section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2></div><div class="principles">{p_html}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><div class="principles">{p_html}</div></div></section>
 {SIGNUP.replace('band alt', 'band')}'''
     (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['tagline'], body=body, path='', depth=0))
+
+    # research library
+    write_research(articles)
 
     # about
     about = (ROOT / 'content' / 'about.md').read_text()

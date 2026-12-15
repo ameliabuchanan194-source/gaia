@@ -13,8 +13,12 @@ An evidence-based women's health and holistic nutrition blog by Amelia.
 - Every article ends with its full source list, and the source count is shown on each article card.
 - A sentence marked `[REF needed]` is held back from the published page until it has a source.
 - Notes to self such as `[YOUR VIEW: ...]` are never published.
-- Adding `updated: YYYY-MM-DD` to an article shows an "Updated" date, for when new research changes the picture.
+- Versioned updates: add a line `update: YYYY-MM-DD | what changed and why` to an article's header block. Each one bumps the version number, appears in the article's Update history timeline, and the timeline links to the article's full edit history on GitHub.
 
 ## SEO
 
 Meta descriptions, Open Graph tags, Article structured data (with citations), robots.txt, and a sitemap plus canonical links once `site_url` is set in `site.json`.
+
+## Research library
+
+`research.html` gathers every source from every article into one searchable catalogue, de-duplicated across articles. Each source is tagged by topic and by type (research paper, review, regulator, industry, press, book) using the published rules in `research.py`, and links back to the articles that cite it. Article pages link into the library pre-filtered by topic (for example `research.html#topic-phthalates`).
