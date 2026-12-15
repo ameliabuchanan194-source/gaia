@@ -50,20 +50,18 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#768064;color:#fff;min-height:clamp(420px,68vh,640px);display:grid;align-items:center}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(44,52,36,.62) 0%,rgba(44,52,36,.38) 45%,rgba(44,52,36,.08) 80%)}
 .hero .wrap{width:100%;padding-block:clamp(48px,8vw,104px)}
 .hero h1 .wordmark{display:block;width:clamp(220px,38vw,460px);height:auto;color:#fff;filter:drop-shadow(0 2px 18px rgba(44,52,36,.35))}
-.hero p.lede{font-size:clamp(18px,2vw,21px);color:#fff;max-width:34ch;margin:20px 0 28px;text-shadow:0 1px 12px rgba(44,52,36,.45)}
+.hero p.lede{font-size:clamp(18px,2vw,21px);color:#fff;font-weight:500;max-width:34ch;margin:20px 0 28px;text-shadow:0 1px 2px rgba(44,52,36,.35),0 2px 16px rgba(44,52,36,.5)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--olive);color:var(--bg);text-decoration:none;font:500 16px var(--sans);border:0;cursor:pointer}
 .btn:hover{background:var(--deep);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--olive);border:1px solid var(--olive)}
 .btn.ghost:hover{background:var(--olive);color:var(--bg)}
 .btn.light{background:#f4f5f1;color:#2c3424}
 .btn.light:hover{background:#fff;color:#2c3424}
-.btn.ghost.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
-.btn.ghost.light:hover{background:rgba(255,255,255,.14);color:#fff}
+.btn.ghost.light{background:rgba(44,52,36,.28);color:#fff;border-color:rgba(255,255,255,.85);backdrop-filter:blur(6px)}
+.btn.ghost.light:hover{background:rgba(44,52,36,.45);color:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(44,52,36,.25),rgba(44,52,36,.6))}}
 
 /* sections */
 .band{padding:clamp(40px,6vw,80px) 0}
