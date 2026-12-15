@@ -69,8 +69,12 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .head h2{font-size:clamp(32px,4vw,46px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
-.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .25s ease,border-color .25s}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s ease,border-color .25s}
 .band.alt .card{background:var(--bg)}
+.card-body{display:flex;flex-direction:column;flex:1;padding:24px}
+.card-img{aspect-ratio:16/9;overflow:hidden;background:var(--paper)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;filter:saturate(.85);transition:transform .5s ease}
+.card:hover .card-img img{transform:scale(1.03)}
 .card:hover{transform:translateY(-3px);border-color:var(--leaf);color:var(--ink)}
 .card .cat{font-size:13px;color:var(--olive);font-weight:500}
 .card h3{font-size:29px;margin:8px 0 10px}
@@ -92,6 +96,12 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 /* article */
 .article-head{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,44px)}
 .article-head .inner{max-width:780px}
+.article-head.has-img{position:relative;isolation:isolate;overflow:hidden}
+.head-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.34;filter:saturate(.75)}
+.article-head.has-img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--paper) 25%,color-mix(in srgb,var(--paper) 55%,transparent) 70%,transparent)}
+.credit{position:absolute;right:max(5vw,18px);bottom:10px;margin:0;font-size:12px;color:var(--muted)}
+.credit a{color:var(--muted)}
+@media(max-width:760px){.article-head.has-img::before{background:color-mix(in srgb,var(--paper) 55%,transparent)}.credit{position:static;margin:14px max(5vw,18px) 0}}
 .crumb{font-size:14px;color:var(--muted)}
 .crumb a{color:var(--olive)}
 .article-head h1{font-size:clamp(38px,5.4vw,62px);margin:14px 0 16px}

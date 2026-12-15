@@ -158,13 +158,31 @@ def page(*, title, description, body, path, depth, current='', extra_head=''):
 '''
 
 
+def image_info(a):
+    """An article's photo is assets/articles/<slug>.jpg (plus <slug>-800.jpg for phones), if present."""
+    big = ROOT / 'assets' / 'articles' / f"{a['slug']}.jpg"
+    if not big.exists():
+        return None
+    small = big.with_name(f"{a['slug']}-800.jpg")
+    return {'big': f"assets/articles/{a['slug']}.jpg",
+            'small': f"assets/articles/{a['slug']}-800.jpg" if small.exists() else None,
+            'alt': a.get('image_alt', '')}
+
+
+def img_tag(info, up, cls, sizes):
+    srcset = f' srcset="{up}{info["small"]} 800w, {up}{info["big"]} 1600w" sizes="{sizes}"' if info['small'] else ''
+    return f'<img class="{cls}" src="{up}{info["big"]}"{srcset} alt="{html.escape(info["alt"])}" loading="lazy" decoding="async">'
+
+
 def card(a, up):
-    return f'''<a class="card" href="{up}articles/{a['slug']}.html">
-<span class="cat">{html.escape(a['category'])}</span>
+    info = image_info(a)
+    pic = f'<div class="card-img">{img_tag(info, up, "", "(max-width: 700px) 92vw, 380px")}</div>' if info else ''
+    return f'''<a class="card{' has-img' if info else ''}" href="{up}articles/{a['slug']}.html">
+{pic}<div class="card-body"><span class="cat">{html.escape(a['category'])}</span>
 <h3>{html.escape(a['title'])}</h3>
 <p>{html.escape(a['description'])}</p>
 <div class="meta"><span>{a['minutes']} min read</span><span>{len(a['sources'])} sources</span></div>
-</a>'''
+</div></a>'''
 
 
 SIGNUP = '''<section class="band alt" id="newsletter"><div class="wrap sign">
@@ -215,12 +233,18 @@ def build():
             'publisher': {'@type': 'Organization', 'name': SITE['name']},
             'citation': [re.search(r'https?://\S+$', s).group(0) for s in a['sources'] if re.search(r'https?://\S+$', s)],
         }
-        body = f'''<header class="article-head"><div class="wrap"><div class="inner">
+        info = image_info(a)
+        head_img = img_tag(info, '../', 'head-bg', '100vw').replace(' loading="lazy"', '') if info else ''
+        credit = ''
+        if info and a.get('image_credit'):
+            c = html.escape(a['image_credit'])
+            credit = f'<p class="credit"><a href="{html.escape(a["image_credit_url"])}" rel="noopener">{c}</a></p>' if a.get('image_credit_url') else f'<p class="credit">{c}</p>'
+        body = f'''<header class="article-head{' has-img' if info else ''}">{head_img}<div class="wrap"><div class="inner">
 <div class="crumb"><a href="index.html">Articles</a> · {html.escape(a['category'])}</div>
 <h1>{html.escape(a['title'])}</h1>
 <p class="dek">{html.escape(a['description'])}</p>
 <div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} sources</a></span></div>
-</div></div></header>
+</div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
 <div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
