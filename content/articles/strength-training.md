@@ -2,7 +2,7 @@
 title: Get strong, not small: why women should lift
 slug: strength-training
 description: For decades women were told to chase "toned" with cardio and light weights. The evidence says get strong: muscle and bone protect us through menopause and beyond.
-category: Body & habits
+category: Strength & recovery
 published: 2026-12-19
 image_alt: A woman pressing a barbell overhead in a gym, seen from behind
 image_credit: Photo by John Arano on Unsplash

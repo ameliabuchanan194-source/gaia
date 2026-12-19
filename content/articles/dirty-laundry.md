@@ -2,7 +2,7 @@
 title: Dirty Laundry
 slug: dirty-laundry
 description: What's really in laundry detergent, what the evidence says about fragrance, residue and babies' skin, and simple swaps that cut unnecessary exposure.
-category: Home & everyday exposures
+category: Everyday exposures
 published: 2026-12-08
 update: 2026-12-19 | Linked to my new guide to making scented wool dryer balls, with its allergy and pet safety notes.
 image_alt: Laundry drying on a clothesline in the sun

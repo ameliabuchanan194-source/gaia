@@ -2,7 +2,7 @@
 title: A better night's sleep: what the science actually says
 slug: sleep
 description: I went back to the research behind Matthew Walker's and Andrew Huberman's sleep advice: what holds up, what doesn't, and the habits that work for me.
-category: Body & habits
+category: Everyday health
 published: 2026-12-19
 image_alt: A bed with white sheets and pillows in soft window light
 image_credit: Photo by Brunxs on Unsplash

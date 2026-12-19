@@ -2,7 +2,7 @@
 title: Is ceramic nonstick really non-toxic? What the latest research says
 slug: ceramic-nonstick
 description: Ceramic nonstick is sold as the non-toxic swap for Teflon. What it's actually made of, what newer research says about particles, and what I cook with instead.
-category: Home & everyday exposures
+category: Everyday exposures
 published: 2026-12-19
 image_alt: A pan with a wooden spoon on a gas hob
 image_credit: Photo by David Mendoza on Unsplash
