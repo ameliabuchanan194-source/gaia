@@ -92,7 +92,7 @@ def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
-    s = re.sub(r'\[([^\]]+)\]\(((?:https?://|[\w./-]+\.html)[^)\s]*)\)', r'<a href="\2">\1</a>', s)
+    s = re.sub(r'\[([^\]]+)\]\(((?:https?://|[\w./-]+\.html|#)[^)\s]*)\)', r'<a href="\2">\1</a>', s)
     return s
 
 
@@ -111,6 +111,13 @@ def render(body):
             hid = slugify(title)
             toc.append((hid, title))
             out.append(f'<h2 id="{hid}">{inline(title)}</h2>')
+        elif all(l.startswith('> ') for l in block.splitlines()):
+            text = ' '.join(l[2:] for l in block.splitlines())
+            mid = re.match(r'\{#([\w-]+)\}\s*', text)
+            idattr = f' id="{mid.group(1)}"' if mid else ''
+            if mid:
+                text = text[mid.end():]
+            out.append(f'<aside class="update-note"{idattr}><p>{inline(text)}</p></aside>')
         elif all(re.match(r'\d+\. ', l) for l in block.splitlines()):
             items = ''.join(f'<li>{inline(re.sub(r"^\d+\. ", "", l))}</li>' for l in block.splitlines())
             out.append(f'<ol>{items}</ol>')

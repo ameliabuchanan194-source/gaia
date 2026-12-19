@@ -4,11 +4,14 @@ slug: non-stick-pans
 description: After watching Dark Waters, I swapped my non-stick pans. What PTFE, PFOA and “forever chemicals" are, and safer cookware for everyday cooking.
 category: Home & everyday exposures
 published: 2026-12-08
-update: 2026-12-19 | Linked to my new article on ceramic nonstick, which looks at the latest research on ceramic coatings and why I'm cautious about them.
+update: 2026-12-19 | Changed my advice on ceramic pans. I originally listed high-quality ceramic as one of the best alternatives; newer research on what ceramic coatings contain and can shed has made me more cautious, so I've taken it off that list and written [a separate article on ceramic nonstick](ceramic-nonstick.html).
 image_alt: Stainless steel pots and pans on a kitchen shelf
 image_credit: Photo by Adam Dachis on Unsplash
 image_credit_url: https://unsplash.com/photos/gray-stainless-steel-cookwares-in-kitchen-W1BG159xt5Q
 ---
+
+> **Updated 19 December 2026:** my advice on ceramic pans has changed. [Jump to the update](#ceramic-update) or read [my new article on ceramic nonstick](ceramic-nonstick.html).
+
 You can buy the healthiest food on the market, but if you're cooking it in a toxic pan, you're wasting your money. Non-stick pans are one of the most common sources in your kitchen of potential PFAS exposure. Replacing your worn non-stick pans with cast iron or stainless steel can reduce this unnecessary daily chemical exposure.
 
 ## What is Teflon?
@@ -50,6 +53,8 @@ This creates a regulatory gap: harm may become clear only after widespread expos
 ## Better cookware choices
 
 The best alternatives are cast iron, stainless steel and enamelled cast iron. Cast iron is durable, naturally develops a non-stick surface when seasoned properly, and contains no synthetic non-stick coating. I'm more cautious about ceramic-coated non-stick pans, which are often marketed as the safe swap. I look at the newer research on them in [a separate article on ceramic nonstick](ceramic-nonstick.html).
+
+> {#ceramic-update} **Update, Version 2 (19 December 2026).** When I first wrote this article, I listed high-quality ceramic as one of the best alternatives to PTFE. Since then I've looked at newer research on what ceramic coatings are actually made of and what they can release once worn, and I'm now more cautious. Read [Is ceramic nonstick really non-toxic?](ceramic-nonstick.html) for the evidence, or see this article's [update history](#history).
 
 Stainless steel is durable and versatile, but it is not completely inert. Stainless steel can release nickel and chromium into food, especially during long cooking times, at low pH, or when the pan is new. One study found that tomato sauce cooked in stainless steel for six hours had nickel concentrations up to 26 times higher and chromium concentrations up to seven times higher than sauce cooked without stainless steel.
 

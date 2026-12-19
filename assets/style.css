@@ -204,3 +204,8 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .topic-row a.tag:hover{background:var(--paper-2)}
 
 
+
+/* update notes inside articles */
+.update-note{border-left:3px solid var(--olive);background:var(--paper);border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 1.4em;font-size:15.5px}
+.update-note p{margin:0}
+.update-note strong{color:var(--olive)}
