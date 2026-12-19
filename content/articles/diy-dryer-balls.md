@@ -28,7 +28,9 @@ Dryer sheets are usually thin polyester sheets coated in softening agents and fr
 2. Store them in a glass jar to keep the scent in.
 3. Leave them for 24 hours before using.
 
-I find the scent lasts a few washes, then I add a few more drops. Pure essential oils evaporate rather than clinging to fabric, which is why the smell fades faster than synthetic fragrance, which is designed to last.
+I find they last a few washes, and then I add more essential oil. You may wonder why the smell doesn't stick around. This is because, unlike synthetic fragrance, pure essential oils don't contain phthalates, the plastic chemicals that can help scent cling to fabric and last longer. Essential oils are volatile and biodegradable, which is why they fade.
+
+These dryer balls mean you can still enjoy the psychological association of floral scents with the clean that dryer sheets provide. They are an excellent alternative for fragrancing your washing without petroleum-based sheets, softening agents and synthetic fragrance.
 
 ## Sources
 
