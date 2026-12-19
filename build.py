@@ -111,6 +111,9 @@ def render(body):
             hid = slugify(title)
             toc.append((hid, title))
             out.append(f'<h2 id="{hid}">{inline(title)}</h2>')
+        elif all(re.match(r'\d+\. ', l) for l in block.splitlines()):
+            items = ''.join(f'<li>{inline(re.sub(r"^\d+\. ", "", l))}</li>' for l in block.splitlines())
+            out.append(f'<ol>{items}</ol>')
         elif all(l.startswith('- ') for l in block.splitlines()):
             items = ''.join(f'<li>{inline(l[2:])}</li>' for l in block.splitlines())
             out.append(f'<ul>{items}</ul>')

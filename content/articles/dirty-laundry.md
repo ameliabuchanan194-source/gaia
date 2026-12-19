@@ -4,6 +4,7 @@ slug: dirty-laundry
 description: What's really in laundry detergent, what the evidence says about fragrance, residue and babies' skin, and simple swaps that cut unnecessary exposure.
 category: Home & everyday exposures
 published: 2026-12-08
+update: 2026-12-19 | Linked to my new guide to making scented wool dryer balls, with its allergy and pet safety notes.
 image_alt: Laundry drying on a clothesline in the sun
 image_credit: Photo by Charlie Charoenwattana on Unsplash
 image_credit_url: https://unsplash.com/photos/laundry-is-drying-on-a-clothesline-outdoors-AJlCQ68ibrY
@@ -72,14 +73,14 @@ Choosing a detergent is hard partly because green claims often aren't backed up.
 ## Kitchen swaps
 
 - Add ½ cup of baking soda to a hot wash to deodorise.
-- Swap dryer sheets for dryer balls.
+- Swap dryer sheets for [wool dryer balls](diy-dryer-balls.html).
 - Dry in sunlight when you can: UV light is a natural bleaching agent.
 - Be careful with vinegar. Whirlpool, Bosch and Maytag warn that repeated use can damage the rubber seals and hoses in washing machines, although some other brands are happy for you to use it. Check your manual before using it as a softener or in a monthly clean.
 - Never mix vinegar with chlorine bleach, which releases toxic chlorine gas. Vinegar and baking soda also cancel each other out if added together.
 
 ## Conclusion
 
-My own routine is simple. I use Molly's Suds when I can find it, and Miniml or ATTITUDE when I can't. If I want my washing to smell nice, I put a few drops of pure essential oil on wool dryer balls. I'm aware that's not strictly fragrance-free. Essential oils contain linalool and limonene too, and they can become allergens as they oxidise. But I know exactly what's going on my clothes and how much, which I can't say for a bottle that just says "parfum".
+My own routine is simple. I use Molly's Suds when I can find it, and Miniml or ATTITUDE when I can't. If I want my washing to smell nice, I put a few drops of pure essential oil on wool dryer balls ([here's how I make them](diy-dryer-balls.html)). I'm aware that's not strictly fragrance-free. Essential oils contain linalool and limonene too, and they can become allergens as they oxidise. But I know exactly what's going on my clothes and how much, which I can't say for a bottle that just says "parfum".
 
 None of this is about panic. The research on long-term, low-level exposure is still catching up, and switching costs very little, so for me it's a sensible precaution rather than a response to a proven risk. If you only change a few things, start where the evidence is strongest: cut the fragrance, don't overdose your detergent, and think twice about dry cleaning.
 
