@@ -170,7 +170,10 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{share_url(share, up)}">
 <meta name="theme-color" content="#4F5740">
-<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="{up}favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="{up}favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png?v=3">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/style.css">
 {extra_head}
@@ -307,7 +310,7 @@ def build():
         shutil.rmtree(OUT)
     (OUT / 'articles').mkdir(parents=True)
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
-    shutil.copy(ROOT / 'favicon.svg', OUT / 'favicon.svg')
+    for _f in ('favicon.svg','favicon-32.png','favicon-192.png','apple-touch-icon.png'): shutil.copy(ROOT / _f, OUT / _f)
 
     articles = []
     for p in sorted((ROOT / 'content' / 'articles').glob('*.md')):
