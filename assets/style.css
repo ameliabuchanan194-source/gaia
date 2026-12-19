@@ -36,7 +36,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 
 /* header */
 .top{position:sticky;top:0;z-index:5;background:#4F5740;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.top .wrap{max-width:none;padding:0 clamp(18px,2.5vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;text-decoration:none;color:#fff;padding:6px 0}
 .brand .icon-g{height:44px;width:auto;display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
