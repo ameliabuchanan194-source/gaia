@@ -26,7 +26,8 @@ import research
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'public'
 SITE = json.loads((ROOT / 'site.json').read_text())
-WORDMARK = (ROOT / 'assets' / 'wordmark.svg').read_text().replace('<svg ', '<svg class="wordmark" aria-hidden="true" focusable="false" ', 1)
+WORDMARK = (ROOT / 'assets' / 'logo.svg').read_text().replace('<svg ', '<svg class="wordmark" aria-hidden="true" focusable="false" ', 1)
+ICON_G = (ROOT / 'assets' / 'icon-g.svg').read_text().replace('<svg ', '<svg class="icon-g" aria-hidden="true" focusable="false" ', 1)
 MONOGRAM = (ROOT / 'assets' / 'monogram.svg').read_text().replace('<svg ', '<svg class="monogram" aria-hidden="true" focusable="false" ', 1)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -168,7 +169,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{share_url(share, up)}">
-<meta name="theme-color" content="#4c583e">
+<meta name="theme-color" content="#4F5740">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/style.css">
@@ -177,7 +178,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{up}index.html" aria-label="{SITE['name']} home">{MONOGRAM}</a>
+<a class="brand" href="{up}index.html" aria-label="{SITE['name']} home">{ICON_G}</a>
 <nav class="nav" aria-label="Main">{nav_html}</nav>
 </div></header>
 <main id="main">

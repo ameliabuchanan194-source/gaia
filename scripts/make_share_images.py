@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
 OUT = ROOT / 'assets' / 'share'
-WORDMARK = (ROOT / 'assets' / 'wordmark.svg').read_text()
+WORDMARK = (ROOT / 'assets' / 'logo.svg').read_text()
 def data_uri(path):
     return 'data:image/jpeg;base64,' + base64.b64encode(path.read_bytes()).decode()
 
@@ -50,9 +50,9 @@ def page_card(label):
 CSS = f'''
 *{{box-sizing:border-box;margin:0}}
 body{{width:1200px;height:630px;overflow:hidden}}
-.card{{position:relative;width:1200px;height:630px;display:flex;font-family:{FONT_SANS};background:#4c583e}}
+.card{{position:relative;width:1200px;height:630px;display:flex;font-family:{FONT_SANS};background:#4F5740}}
 .photo{{position:absolute;right:0;top:0;width:520px;height:630px;background-size:cover;background-position:center}}
-.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4c583e 0%,rgba(76,88,62,.35) 30%,rgba(76,88,62,0) 60%)}}
+.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4F5740 0%,rgba(79,87,64,.35) 30%,rgba(79,87,64,0) 60%)}}
 .panel{{position:relative;width:740px;padding:64px 56px 56px 72px;display:flex;flex-direction:column;color:#fff}}
 .wm svg{{height:56px;width:auto;color:#fff;display:block}}
 .cat{{margin-top:auto;font-size:22px;color:#daded8;letter-spacing:.01em}}
