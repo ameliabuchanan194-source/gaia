@@ -226,7 +226,7 @@ def card(a, up):
 {pic}<div class="card-body"><span class="cat">{html.escape(a['category'])}</span>
 <h3>{html.escape(a['title'])}</h3>
 <p>{html.escape(a['description'])}</p>
-<div class="meta"><span>{a['minutes']} min read</span><span>{len(a['sources'])} sources</span>{f'<span class="upd">Updated {nice_date(a["updated"])}</span>' if a.get('updated') else ''}</div>
+<div class="meta"><span>{a['minutes']} min read</span><span>{len(a['sources'])} source{'' if len(a['sources'])==1 else 's'}</span>{f'<span class="upd">Updated {nice_date(a["updated"])}</span>' if a.get('updated') else ''}</div>
 </div></a>'''
 
 
@@ -360,14 +360,14 @@ def build():
 <div class="crumb"><a href="index.html">Articles</a> · {html.escape(a['category'])}</div>
 <h1>{html.escape(a['title'])}</h1>
 <p class="dek">{html.escape(a['description'])}</p>
-<div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}{version}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} sources</a></span></div>
+<div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}{version}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} source{'' if len(a['sources'])==1 else 's'}</a></span></div>
 </div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
 <div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
 {a['html']}
 {history}
-<details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} references</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>
+<details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} reference{'' if len(a['sources'])==1 else 's'}</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>
 <p class="disclaimer">This article is for education, not medical advice. If you have a health condition, are pregnant or are making changes for a baby, talk to your GP or a qualified practitioner.</p>
 </article>
 <aside class="toc" aria-label="On this page"><b>On this page</b>{toc}<a href="#history">Update history</a><a href="#sources">Sources</a></aside>
