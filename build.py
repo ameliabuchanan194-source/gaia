@@ -72,15 +72,19 @@ def parse(path):
 
 def clean(text, slug, warn):
     """Apply the editorial rules: hold back unsourced sentences and notes to self."""
+    def drop_held(m):
+        warn.append(f'{slug}: held back a point until it is sourced or cut: "{m.group(0).strip()[:90]}..."')
+        return ''
+    text = re.sub(r'(?m)^(?:- )?\[HOLD\][^\n]*\n?', drop_held, text)
     def drop_sentence(m):
         warn.append(f'{slug}: held back unsourced sentence: "{m.group(0).strip()[:90]}..."')
         return ''
-    text = re.sub(r'[^.!?\n]*\[REF needed\][.!?]?', drop_sentence, text)
+    text = re.sub(r'[^.!?\n]*[.!?]?[ \t]*\[REF needed[^\]]*\][.!?]?', drop_sentence, text)
 
     def drop_note(m):
         warn.append(f'{slug}: left out note to self: {m.group(0)[:90]}...')
         return ''
-    text = re.sub(r'\s*\[(?:YOUR VIEW|NOTE|TODO)[^\]]*\]', drop_note, text)
+    text = re.sub(r'\s*\[(?:YOUR VIEW|NOTE|TODO|REF optional)[^\]]*\]', drop_note, text)
     return re.sub(r'[ \t]+\n', '\n', text)
 
 
@@ -88,7 +92,7 @@ def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
-    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2">\1</a>', s)
+    s = re.sub(r'\[([^\]]+)\]\(((?:https?://|[\w./-]+\.html)[^)\s]*)\)', r'<a href="\2">\1</a>', s)
     return s
 
 
