@@ -209,12 +209,13 @@ def image_info(a):
     small = big.with_name(f"{a['slug']}-800.jpg")
     return {'big': f"assets/articles/{a['slug']}.jpg",
             'small': f"assets/articles/{a['slug']}-800.jpg" if small.exists() else None,
-            'alt': a.get('image_alt', '')}
+            'alt': a.get('image_alt', ''), 'focus': a.get('image_focus')}
 
 
 def img_tag(info, up, cls, sizes):
     srcset = f' srcset="{up}{info["small"]} 800w, {up}{info["big"]} 1600w" sizes="{sizes}"' if info['small'] else ''
-    return f'<img class="{cls}" src="{up}{info["big"]}"{srcset} alt="{html.escape(info["alt"])}" loading="lazy" decoding="async">'
+    focus = f' style="object-position:{html.escape(info["focus"])}"' if info.get('focus') else ''
+    return f'<img class="{cls}" src="{up}{info["big"]}"{srcset} alt="{html.escape(info["alt"])}"{focus} loading="lazy" decoding="async">'
 
 
 def card(a, up):

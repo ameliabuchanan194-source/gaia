@@ -4,6 +4,9 @@ slug: offal
 description: Liver, heart and kidney were everyday food a few generations ago. Why offal disappeared, what makes it so nutrient-dense, and the easiest way to bring it back.
 category: Nutrition
 published: 2026-12-19
+image_alt: A butcher's counter with cuts of meat on display
+image_credit: Photo by Kyle Mackie on Unsplash
+image_credit_url: https://unsplash.com/photos/qgfjZUXup1M
 ---
 My great-grandmother grew up on meat and two veg, and in her day that meant the whole animal: liver, kidney, heart, tongue. Offal wasn't a delicacy or a health fad. It was ordinary, affordable food. Within a few generations it has all but vanished from the Western plate. This piece looks at what we lost, why it disappeared, and the easiest way to bring it back.
 

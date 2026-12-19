@@ -4,6 +4,9 @@ slug: oral-microbiome
 description: Your mouth is home to a whole ecosystem of bacteria. What the research says about diet, toothpaste, mouthwash, flossing and oil pulling, and what I do every day.
 category: Body & habits
 published: 2026-12-19
+image_alt: A bamboo toothbrush resting on a small metal tin
+image_credit: Photo by Nacho Fernández on Unsplash
+image_credit_url: https://unsplash.com/photos/brown-wooden-toothbrush-gFixufaXB0k
 ---
 Your mouth is home to hundreds of species of bacteria, fungi and viruses. Most of them are harmless, and many are useful. When that community falls out of balance (known as dysbiosis), the result isn’t just cavities and bleeding gums. Researchers are now looking at whether it affects the rest of the body too.
 

@@ -4,6 +4,10 @@ slug: diy-dryer-balls
 description: How I make scented wool dryer balls as a low-waste alternative to dryer sheets, with the allergy and pet safety points to know before you start.
 category: Home & everyday exposures
 published: 2026-12-19
+image_alt: Sheep walking across a hillside above rolling English fields
+image_credit: Photo by George Hiles on Unsplash
+image_credit_url: https://unsplash.com/photos/six-white-lambs-on-green-grass-field-9d62aiMqNhA
+image_focus: 50% 78%
 ---
 These DIY dryer balls are my easy, low-waste alternative to dryer sheets.
 

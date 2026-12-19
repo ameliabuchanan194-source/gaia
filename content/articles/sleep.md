@@ -4,6 +4,9 @@ slug: sleep
 description: I went back to the research behind Matthew Walker's and Andrew Huberman's sleep advice: what holds up, what doesn't, and the habits that work for me.
 category: Body & habits
 published: 2026-12-19
+image_alt: A bed with white sheets and pillows in soft window light
+image_credit: Photo by Brunxs on Unsplash
+image_credit_url: https://unsplash.com/photos/an-unmade-bed-with-white-sheets-and-pillows-JmSxy5G5yeU
 ---
 I've been working through Matthew Walker's Why We Sleep and Andrew Huberman's Huberman Lab episodes on sleep. Both have huge followings, and both make a lot of claims. So I went back to the research behind them to see which ones hold up. Most of the core advice does. A few of the numbers don't, and I've said where.
 

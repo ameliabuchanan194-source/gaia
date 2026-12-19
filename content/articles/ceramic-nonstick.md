@@ -4,6 +4,9 @@ slug: ceramic-nonstick
 description: Ceramic nonstick is sold as the non-toxic swap for Teflon. What it's actually made of, what newer research says about particles, and what I cook with instead.
 category: Home & everyday exposures
 published: 2026-12-19
+image_alt: A pan with a wooden spoon on a gas hob
+image_credit: Photo by David Mendoza on Unsplash
+image_credit_url: https://unsplash.com/photos/a-pan-on-a-stove-pABS6t4UfVU
 ---
 In my article on [the non-stick pan making you sick](non-stick-pans.html), I looked at the problems with PTFE. As people move away from it, ceramic nonstick has become the go-to swap, sold by brands as the safe alternative with "non-toxic" on almost every box. Over the past few years, a growing body of research has looked at what these coatings are actually made of and what they can release into food, and the picture is less clean than the packaging suggests.
 
