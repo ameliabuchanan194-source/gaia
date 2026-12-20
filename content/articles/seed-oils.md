@@ -62,7 +62,7 @@ It came down to a chain of reasoning that made sense at the time.
 
 - **Cholesterol was the target.** From the mid-20th century, high LDL cholesterol was linked to heart disease, and saturated fat was shown to raise it.
 - **Swapping fats lowered LDL.** Trials showed that polyunsaturated fats lower LDL, while saturated and trans fats raise it. Seed-oil margarines and spreads could be marketed as the swap.
-- **Health bodies backed the swap.** Major heart organisations advised cutting saturated fat, vegetable-oil products fitted that advice, and the label followed.
+- **Health bodies backed the swap.** Major heart organisations advised cutting saturated fat, vegetable-oil products fitted that advice and the label followed.
 - **The harm of trans fats wasn’t yet understood.** Partially hydrogenated margarine contained artificial trans fats. Their effect only became clear in 1990, when a Dutch trial showed that trans fats raised LDL and lowered HDL cholesterol. Until then, these products were judged on their saturated fat content alone.
 
 In short, they were judged on one number, saturated fat and LDL, rather than on how they were made.

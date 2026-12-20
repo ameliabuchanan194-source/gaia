@@ -41,7 +41,7 @@ This article is general information, not medical or dental advice. If you have a
 
 ## My daily practices
 
-- **Mouth taping.** [YOUR VIEW: say whether you do this.] Taping your mouth at night is meant to encourage nose breathing, but a 2025 systematic review found little evidence that it helps, and warned of a risk of suffocation if your nose is blocked. Don’t do it if you have a cold, a blocked nose, or snoring or sleep apnoea that hasn’t been checked by a doctor.
+- **Mouth taping.** [YOUR VIEW: say whether you do this.] Taping your mouth at night is meant to encourage nose breathing, but a 2025 systematic review found little evidence that it helps, and warned of a risk of suffocation if your nose is blocked. Don’t do it if you have a cold, a blocked nose or snoring or sleep apnoea that hasn’t been checked by a doctor.
 - **Tongue scraping.** An Ayurvedic practice. Most bacteria that cause bad breath live on the back of the tongue, and scraping or brushing it does reduce odour and tongue coating in the short term. The evidence for long-term bad breath is still uncertain, but it’s cheap and easy.
 - **Flossing.** Cleaning between your teeth may reduce gum inflammation, although the evidence is low certainty, and interdental brushes may work better for some people. I use silk floss, because some conventional flosses contain PFAS: in one study, women who used Oral-B Glide had higher levels of one PFAS chemical in their blood, and several flosses tested positive for fluorine, a marker of PFAS. A water flosser on a gentle setting is another option, and the same Cochrane review found some evidence it may reduce gum inflammation in the short term.
 - **Oil pulling.** I swish a spoonful of coconut oil around my mouth for 10 to 20 minutes before brushing. To be honest about the evidence, a 2022 meta-analysis found it may lower bacteria counts in saliva but made no significant difference to plaque or gum inflammation, and the American Dental Association doesn’t recommend it. I do it as an extra, never as a replacement for brushing. Spit the oil into the bin rather than the sink, as it can clog the pipes.
@@ -49,7 +49,7 @@ This article is general information, not medical or dental advice. If you have a
 
 ## The bottom line
 
-The basics haven’t changed: brush twice a day, clean between your teeth, keep sugar and acid to mealtimes, and see your dentist regularly. What’s new is understanding that your mouth is an ecosystem, and that the goal is to support the good bacteria rather than wipe everything out.
+The basics haven’t changed: brush twice a day, clean between your teeth, keep sugar and acid to mealtimes and see your dentist regularly. What’s new is understanding that your mouth is an ecosystem, and that the goal is to support the good bacteria rather than wipe everything out.
 
 ## Sources
 

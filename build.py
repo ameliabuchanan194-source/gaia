@@ -158,7 +158,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
-<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition with evidence ratings and full source lists, search a tagged research library, and sign up to a newsletter. Calm sage and olive design with rippling-water imagery.">
+<meta name="claude:search" content="Gaia, an evidence-based women's health and holistic nutrition blog. Readers browse researched articles on everyday chemical exposures and nutrition with evidence ratings and full source lists, search a tagged research library and sign up to a newsletter. Calm sage and olive design with rippling-water imagery.">
 <meta name="description" content="{html.escape(description)}">
 {canonical}
 <meta property="og:site_name" content="{SITE['name']}">

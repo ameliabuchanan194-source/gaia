@@ -1,14 +1,14 @@
 ---
 title: What happened to offal? The forgotten nutrient powerhouse
 slug: offal
-description: Liver, heart and kidney were everyday food a few generations ago. Why offal disappeared, what makes it so nutrient-dense, and the easiest way to bring it back.
+description: Liver, heart and kidney were everyday food a few generations ago. Why offal disappeared, what makes it so nutrient-dense and the easiest way to bring it back.
 category: Nutrition
 published: 2026-10-28
 image_alt: A butcher's counter with cuts of meat on display
 image_credit: Photo by Kyle Mackie on Unsplash
 image_credit_url: https://unsplash.com/photos/qgfjZUXup1M
 ---
-My great-grandmother grew up on meat and two veg, and in her day that meant the whole animal: liver, kidney, heart, tongue. Offal wasn't a delicacy or a health fad. It was ordinary, affordable food. Within a few generations it has all but vanished from the Western plate. This piece looks at what we lost, why it disappeared, and the easiest way to bring it back.
+My great-grandmother grew up on meat and two veg, and in her day that meant the whole animal: liver, kidney, heart, tongue. Offal wasn't a delicacy or a health fad. It was ordinary, affordable food. Within a few generations it has all but vanished from the Western plate. This piece looks at what we lost, why it disappeared and the easiest way to bring it back.
 
 ## What's in it
 
@@ -54,7 +54,7 @@ I'd call this the easiest way to start rather than the best nutritional route, a
 
 ## Conclusion
 
-Offal didn't disappear because it was bad for us. It faded because of rising prosperity, changing shops, industrial supply chains and outdated fears about cholesterol. It remains one of the cheapest and most nutrient-dense foods available, and in sensible amounts it deserves a place in a whole-food diet. Source it well, mind the vitamin A, and if the flavour puts you off, start with a butcher's blend of mince.
+Offal didn't disappear because it was bad for us. It faded because of rising prosperity, changing shops, industrial supply chains and outdated fears about cholesterol. It remains one of the cheapest and most nutrient-dense foods available, and in sensible amounts it deserves a place in a whole-food diet. Source it well, mind the vitamin A and if the flavour puts you off, start with a butcher's blend of mince.
 
 ## Sources
 

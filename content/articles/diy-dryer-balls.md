@@ -13,7 +13,7 @@ These DIY dryer balls are my easy, low-waste alternative to dryer sheets.
 
 ## Why I swapped
 
-Dryer sheets are usually thin polyester sheets coated in softening agents and fragrance, which rub off onto your clothes in the dryer. As I explain in [Dirty Laundry](dirty-laundry.html), that coating can make towels less absorbent, some of the softening agents are linked to skin and breathing irritation, and fragrance is the best-evidenced cause of allergy from laundry products. Scented laundry products also release a mix of chemicals through dryer vents, and synthetic fragrance can hide phthalates, because they don't have to be named on the label.
+Dryer sheets are usually thin polyester sheets coated in softening agents and fragrance, which rub off onto your clothes in the dryer. As I explain in [Dirty Laundry](dirty-laundry.html), that coating can make towels less absorbent, some of the softening agents are linked to skin and breathing irritation and fragrance is the best-evidenced cause of allergy from laundry products. Scented laundry products also release a mix of chemicals through dryer vents, and synthetic fragrance can hide phthalates, because they don't have to be named on the label.
 
 ## You'll need
 

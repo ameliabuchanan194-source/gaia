@@ -49,7 +49,7 @@ For women, the evidence supports a measured approach rather than a ban.
 - Heat is a lower-risk place to start. Hydrate and only stay as long as you feel comfortable.
 - Keep cold away from straight after strength sessions.
 
-*This article is general information, not medical advice. Anyone with a heart condition or high blood pressure, anyone who is pregnant, and anyone with another health condition should speak to a doctor before using saunas or cold immersion.*
+*This article is general information, not medical advice. Anyone with a heart condition or high blood pressure, anyone who is pregnant and anyone with another health condition should speak to a doctor before using saunas or cold immersion.*
 
 ## Sources
 

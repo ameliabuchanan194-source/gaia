@@ -1,7 +1,7 @@
 ---
 title: Dirty Laundry
 slug: dirty-laundry
-description: What's really in laundry detergent, what the evidence says about fragrance, residue and babies' skin, and simple swaps that cut unnecessary exposure.
+description: What's really in laundry detergent, what the evidence says about fragrance, residue and babies' skin and simple swaps that cut unnecessary exposure.
 category: Everyday exposures
 published: 2026-04-18
 update: 2026-12-19 | Linked to my new guide to making scented wool dryer balls, with its allergy and pet safety notes.
@@ -19,7 +19,7 @@ For most of history, laundry meant simple soaps made from fats and lye, washing 
 
 **Surfactants.** Surfactants lift oil and dirt, and every detergent has them, including gentler plant-based ones. The concern is how some are made. Ethoxylated surfactants, such as sodium laureth sulfate (SLES), can contain traces of 1,4-dioxane, a by-product of the ethoxylation process that won't appear on the label. It is classed as possibly carcinogenic to humans by IARC, and as likely to be carcinogenic to humans by the US EPA, based mainly on animal studies. IARC also notes that it penetrates skin poorly. Levels can be reduced in manufacturing: New York now caps 1,4-dioxane in household cleaning products at 1 part per million. The bigger concern may be its presence in drinking water rather than exposure from clothes: the EPA's main finding was the risk from drinking water contaminated by industrial discharges, including where it forms as a by-product. Plain sodium lauryl sulfate (SLS) isn't ethoxylated, so it's the "laureth" versions to look out for if 1,4-dioxane is your concern, although SLS itself is a well-known skin irritant.
 
-**Optical brighteners.** These absorb UV light and re-emit it as blue light, which cancels out yellowing, so fabric looks cleaner without being any cleaner. The health case against them is weak. An industry risk assessment concluded that the common brightener FWA-1 has no adverse effects on people or the environment. The stronger arguments are that they're cosmetic, they stay on the fabric, and they're poorly biodegradable and can pass through wastewater treatment, although sunlight breaks them down and regulators have rated the environmental risk as low.
+**Optical brighteners.** These absorb UV light and re-emit it as blue light, which cancels out yellowing, so fabric looks cleaner without being any cleaner. The health case against them is weak. An industry risk assessment concluded that the common brightener FWA-1 has no adverse effects on people or the environment. The stronger arguments are that they're cosmetic, they stay on the fabric and they're poorly biodegradable and can pass through wastewater treatment, although sunlight breaks them down and regulators have rated the environmental risk as low.
 
 **Fragrance.** "Fragrance" or "parfum" is a blend, usually of many compounds, and it's the best-evidenced concern here. An EU scientific committee estimated that contact allergy to fragrance ingredients affects 1–3% of the general population in Europe, and about 16% of people with eczema. In Great Britain, detergents must list certain ingredient groups on the pack and publish a fuller ingredient list online, and listed fragrance allergens above 0.01% must be named individually, so "trade secret" is less true here than in the US. The rest of the perfume can still be listed simply as "perfume". That undisclosed part is where phthalates, a group of hormone-disrupting chemicals, can sit. They aren't among the fragrance allergens that must be named, so they can be covered by the single word "perfume" on a label. A US study that tested 50 types of household and personal care products, including laundry detergent, found phthalates and other hormone disruptors, with the most in fragranced products such as dryer sheets and air fresheners. This matters most in pregnancy: in a small study, women with higher phthalate levels in their urine during pregnancy had baby boys with subtle differences in genital development. What hasn't been measured is how much of anyone's phthalate exposure comes from laundry specifically, and products are reformulated all the time.
 
@@ -31,7 +31,7 @@ For most of history, laundry meant simple soaps made from fats and lye, washing 
 
 ## How worried should you be?
 
-Exposure comes from skin contact with residue, from inhaling fumes, and from products building up in poorly ventilated homes. The evidence is clearest for irritation and allergy in sensitive people. Clinical reviewers say contact allergy to laundry detergent is probably less common than widely believed, at under 1%, and one study of 738 people with dermatitis found that only 0.7% reacted to laundry detergent. The evidence for cancer or hormone harm from the small amounts left on clothes is much weaker. That makes this a sensible precaution, especially if you have eczema, asthma, a fragrance allergy or a baby.
+Exposure comes from skin contact with residue, from inhaling fumes and from products building up in poorly ventilated homes. The evidence is clearest for irritation and allergy in sensitive people. Clinical reviewers say contact allergy to laundry detergent is probably less common than widely believed, at under 1%, and one study of 738 people with dermatitis found that only 0.7% reacted to laundry detergent. The evidence for cancer or hormone harm from the small amounts left on clothes is much weaker. That makes this a sensible precaution, especially if you have eczema, asthma, a fragrance allergy or a baby.
 
 Babies need the most care. Their skin is highly permeable, and a newborn has three times as much skin surface area per kilogram of body weight as an adult, so it can absorb more of a harmful substance relative to its size. Their skin barrier keeps developing until about two years after birth. And a "baby" label is no guarantee: detergents marketed as baby safe can still contain common allergens. For babies' clothes and bedding, fragrance-free products and an extra rinse are worth the effort.
 
@@ -51,7 +51,7 @@ Choosing fewer chemicals as a precaution is reasonable, because the gaps in the 
 
 Overdosing is the simplest way to leave residue. Excess detergent creates too many suds and can leave clothes stiff and irritating. Not using more than the pack recommends, and adding an extra rinse for sensitive skin, are common recommendations, although I found no rigorous trials of an extra rinse.
 
-If you can still smell your laundry after rinsing, that's by design. Fragrance makers use microcapsules that cling to fibres, survive washing and drying, and break open to release scent when the fabric is rubbed, in one manufacturer's test still noticeably stronger after two weeks. Free fragrance tends to evaporate during hot washes and tumble drying, which is why makers engineer it to stay. The smell tells you fragrance is present, not how much detergent residue is left. The only reliable way to avoid fragrance is to choose fragrance-free products, and "unscented" may not mean the same thing: an unscented product can contain a masking fragrance that hides other smells.
+If you can still smell your laundry after rinsing, that's by design. Fragrance makers use microcapsules that cling to fibres, survive washing and drying and break open to release scent when the fabric is rubbed, in one manufacturer's test still noticeably stronger after two weeks. Free fragrance tends to evaporate during hot washes and tumble drying, which is why makers engineer it to stay. The smell tells you fragrance is present, not how much detergent residue is left. The only reliable way to avoid fragrance is to choose fragrance-free products, and "unscented" may not mean the same thing: an unscented product can contain a masking fragrance that hides other smells.
 
 ## Greenwashing
 
@@ -64,11 +64,11 @@ Choosing a detergent is hard partly because green claims often aren't backed up.
 - **Brands.** Molly's Suds, Miniml and ATTITUDE are much better alternatives to conventional detergents. [YOUR VIEW: say whether you have any link to these brands. I haven't verified their formulations.]
 - Judge products by the ingredient list, not "eco-friendly", "natural" or "vegan" on the front.
 - Go fragrance-free. Limonene and linalool, common in essential oils, are among the 26 fragrance allergens that must be listed.
-- **Be careful with essential oils.** Natural doesn't mean harmless. Even pure essential oils can turn into allergens as they oxidise, some people are allergic to them, and they can be toxic to pets. Cats are especially sensitive because they lack a liver enzyme needed to break down some of the compounds, and birds' airways are very sensitive too.
+- **Be careful with essential oils.** Natural doesn't mean harmless. Even pure essential oils can turn into allergens as they oxidise, some people are allergic to them and they can be toxic to pets. Cats are especially sensitive because they lack a liver enzyme needed to break down some of the compounds, and birds' airways are very sensitive too.
 - **Dose and rinse.** Don't use more than the pack suggests, and add an extra rinse if you have sensitive skin.
 - For whites and stains, add oxygen bleach (sodium percarbonate), which releases hydrogen peroxide in water rather than using chlorine.
 - **Liquid versus powder.** Liquids need preservatives, but the National Eczema Association recommends liquid over powder because it leaves less residue. The UK's National Eczema Society says some people tolerate powder better and others liquid, so it's worth testing which suits you.
-- Check the label for: fragrance/parfum, quats, chlorine bleach, "laureth" or PEG ingredients, and artificial dyes. Optical brighteners are worth avoiding for the environment more than for your health.
+- Check the label for: fragrance/parfum, quats, chlorine bleach, "laureth" or PEG ingredients and artificial dyes. Optical brighteners are worth avoiding for the environment more than for your health.
 
 ## Kitchen swaps
 
@@ -82,7 +82,7 @@ Choosing a detergent is hard partly because green claims often aren't backed up.
 
 My own routine is simple. I use Molly's Suds when I can find it, and Miniml or ATTITUDE when I can't. If I want my washing to smell nice, I put a few drops of pure essential oil on wool dryer balls ([here's how I make them](diy-dryer-balls.html)). I'm aware that's not strictly fragrance-free. Essential oils contain linalool and limonene too, and they can become allergens as they oxidise. But I know exactly what's going on my clothes and how much, which I can't say for a bottle that just says "parfum".
 
-None of this is about panic. The research on long-term, low-level exposure is still catching up, and switching costs very little, so for me it's a sensible precaution rather than a response to a proven risk. If you only change a few things, start where the evidence is strongest: cut the fragrance, don't overdose your detergent, and think twice about dry cleaning.
+None of this is about panic. The research on long-term, low-level exposure is still catching up, and switching costs very little, so for me it's a sensible precaution rather than a response to a proven risk. If you only change a few things, start where the evidence is strongest: cut the fragrance, don't overdose your detergent and think twice about dry cleaning.
 
 ## Sources
 

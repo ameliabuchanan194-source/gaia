@@ -1,7 +1,7 @@
 ---
 title: A better night's sleep: what the science actually says
 slug: sleep
-description: I went back to the research behind Matthew Walker's and Andrew Huberman's sleep advice: what holds up, what doesn't, and the habits that work for me.
+description: I went back to the research behind Matthew Walker's and Andrew Huberman's sleep advice: what holds up, what doesn't and the habits that work for me.
 category: Everyday health
 published: 2026-09-22
 image_alt: A bed with white sheets and pillows in soft window light
@@ -71,7 +71,7 @@ If you fall asleep fine but wake in the night:
 - **Watch late fluids.** Drinking less in the two hours before bed, without cutting back earlier in the day, can reduce bathroom trips.
 - **Know that sleep changes with age.** Deep, slow-wave sleep decreases as we get older, and older adults wake more often and spend more time in lighter sleep. Lighter sleep is easier to disturb. That's normal biology, not a sign you're doing something wrong.
 - **Don't lie there fighting it.** The same 20-minute rule applies in the middle of the night. Some people find a guided relaxation audio, such as yoga nidra or what Huberman calls non-sleep deep rest (NSDR), helps them settle. The research is early: a small trial found yoga nidra was well tolerated and feasible for adults with insomnia, and a 2025 review found promising results but called for better-quality trials.
-- **When to see a GP.** If you wake a lot, snore loudly, or someone has noticed that your breathing stops and starts, or that you make gasping, snorting or choking noises, see a GP. These are signs of sleep apnoea, which is common and treatable. The same goes for feeling very tired during the day despite a full night in bed.
+- **When to see a GP.** If you wake a lot, snore loudly or someone has noticed that your breathing stops and starts, or that you make gasping, snorting or choking noises, see a GP. These are signs of sleep apnoea, which is common and treatable. The same goes for feeling very tired during the day despite a full night in bed.
 
 ## Play the long game
 
@@ -106,7 +106,7 @@ I didn't overhaul everything at once. I've added these habits to my routine slow
 
 My evenings are built around winding down. I lower the lights early and give myself time to switch off, with a bath, a book or some gentle yoga before bed. I try to get organised for the next day in advance, so I'm not lying there rushing through tomorrow's to-do list or replaying today, and when my mind won't settle, I journal.
 
-I also follow a 3-2-1 rule: no food in the three hours before bed, no drinks in the last two, and no technology in the final hour. The only screen I allow myself is my Kindle, on dark mode, for reading. I keep my bedroom cool, and I take magnesium glycinate. I know the evidence for magnesium is thin, but it's part of a routine that works for me.
+I also follow a 3-2-1 rule: no food in the three hours before bed, no drinks in the last two and no technology in the final hour. The only screen I allow myself is my Kindle, on dark mode, for reading. I keep my bedroom cool, and I take magnesium glycinate. I know the evidence for magnesium is thin, but it's part of a routine that works for me.
 
 The biggest change is how I fall asleep. Winding down properly eases me into sleep instead of me lying there waiting for it, and I no longer wake in the early hours feeling wired. If you only try one thing, start with your evenings: give yourself time to slow down before you expect your body to.
 

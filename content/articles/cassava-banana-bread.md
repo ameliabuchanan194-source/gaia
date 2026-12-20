@@ -1,7 +1,7 @@
 ---
 title: Cassava banana bread
 slug: cassava-banana-bread
-description: A grain-free, paleo-friendly banana bread made with cassava flour. Soft, properly "bready", and simple to make.
+description: A grain-free, paleo-friendly banana bread made with cassava flour. Soft, properly "bready" and simple to make.
 category: Nutrition
 published: 2026-03-13
 image_alt: A sliced loaf of banana bread on a wooden board
@@ -28,7 +28,7 @@ Buy a cassava flour that is 100% cassava, ideally organic, with nothing else ble
 - Vanilla extract: 1 tsp
 - Cinnamon (optional): 1.5 tsp
 
-To use maple syrup instead of sugar: use 80g maple syrup, add an extra 5–8g of cassava flour, and cut the butter or oil to 100g.
+To use maple syrup instead of sugar: use 80g maple syrup, add an extra 5–8g of cassava flour and cut the butter or oil to 100g.
 
 ## Method
 

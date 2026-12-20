@@ -1,7 +1,7 @@
 ---
 title: Is ceramic nonstick really non-toxic? What the latest research says
 slug: ceramic-nonstick
-description: Ceramic nonstick is sold as the non-toxic swap for Teflon. What it's actually made of, what newer research says about particles, and what I cook with instead.
+description: Ceramic nonstick is sold as the non-toxic swap for Teflon. What it's actually made of, what newer research says about particles and what I cook with instead.
 category: Everyday exposures
 published: 2026-08-09
 image_alt: A pan with a wooden spoon on a gas hob
@@ -50,7 +50,7 @@ To be fair, there is good news on PFAS. When Consumer Reports tested two ceramic
 
 ## What I'd do instead
 
-I've moved to cookware with no coating to wear off: stainless steel for most things, enamelled cast iron for acidic dishes, and cast iron or carbon steel for frying. These materials have been used for decades, and there's no thin layer to scratch, flake or quietly lose its nonstick.
+I've moved to cookware with no coating to wear off: stainless steel for most things, enamelled cast iron for acidic dishes and cast iron or carbon steel for frying. These materials have been used for decades, and there's no thin layer to scratch, flake or quietly lose its nonstick.
 
 If you already own ceramic pans, you don't need to throw them out tomorrow. Based on the research above, I'd:
 
@@ -61,7 +61,7 @@ If you already own ceramic pans, you don't need to throw them out tomorrow. Base
 
 ## The bottom line
 
-Ceramic nonstick isn't proven harmful, and it's very likely a better choice than PTFE when it comes to forever chemicals. But it isn't pure ceramic, it can shed particles once it's worn, and brands won't tell us exactly what's in it. Until they do, I'd rather cook on something I understand.
+Ceramic nonstick isn't proven harmful, and it's very likely a better choice than PTFE when it comes to forever chemicals. But it isn't pure ceramic, it can shed particles once it's worn and brands won't tell us exactly what's in it. Until they do, I'd rather cook on something I understand.
 
 As the research develops, I'll update this article.
 
