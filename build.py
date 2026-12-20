@@ -279,7 +279,7 @@ def write_research(articles):
 <p class="cited">Cited in {cited}</p></div>{link}</li>''')
     body = f'''<header class="article-head"><div class="wrap"><div class="inner">
 <h1>Research library</h1>
-<p class="dek">Every source behind every Gaia article, in one place: {len(cat)} references across {len(articles)} articles, tagged by topic and type. Search it, filter it, and read the originals.</p>
+<p class="dek">A catalogue of all my sources in one place, tagged so you can search by topic or term and go straight to the research.</p>
 </div>
 <dl class="stats"><div><dt>Sources</dt><dd>{len(cat)}</dd></div><div><dt>Studies and reviews</dt><dd>{papers}</dd></div><div><dt>Regulators and official bodies</dt><dd>{types.get('Regulator & official', 0)}</dd></div><div><dt>Years covered</dt><dd>{min(years)}–{max(years)}</dd></div></dl>
 </div></header>
@@ -298,7 +298,7 @@ def write_research(articles):
 </div></section>'''
     (OUT / 'research.html').write_text(page(
         title='Research library',
-        description=f'Every source behind every Gaia article: {len(cat)} studies, reviews, regulator reports and more, tagged by topic and type.',
+        description=f'A catalogue of all {len(cat)} sources behind Gaia, tagged so you can search by topic or term and go straight to the research.',
         body=body, path='research', depth=0, current='research', share='research'))
 
 
@@ -367,7 +367,7 @@ def build():
 </div></div>{credit}</header>
 <div class="wrap layout">
 <article class="prose">
-<div class="evidence">{ICONS['source']}<p>Every claim here comes from a source listed at the end. Where the evidence is mixed or still emerging, I say so, and I update articles as the research moves on.</p></div>
+<div class="evidence">{ICONS['source']}<p>The sources for this article are at the end. Where the evidence is mixed or still early, I&#39;ve said so.</p></div>
 {a['html']}
 {history}
 <details class="sources" id="sources" open><summary>Sources <span>{len(a['sources'])} reference{'' if len(a['sources'])==1 else 's'}</span></summary><ol>{sources}</ol><p class="lib-link">{topic_links}<a href="../research.html">Browse every Gaia source in the research library&nbsp;→</a></p></details>
@@ -383,7 +383,7 @@ def build():
 
     # articles index
     body = f'''<header class="article-head"><div class="wrap"><div class="inner">
-<h1>Articles</h1><p class="dek">Researched writing on women's health, nutrition and the everyday exposures in our homes, with every source listed.</p>
+<h1>Articles</h1><p class="dek">Everything I&#39;ve written so far, with the sources at the end of each article.</p>
 </div></div></header>
 <section class="band"><div class="wrap"><div class="cards">{''.join(card(a, '../') for a in articles)}</div></div></section>'''
     (OUT / 'articles' / 'index.html').write_text(
