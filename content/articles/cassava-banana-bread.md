@@ -3,7 +3,7 @@ title: Cassava banana bread
 slug: cassava-banana-bread
 description: A grain-free, paleo-friendly banana bread made with cassava flour. Soft, properly "bready", and simple to make.
 category: Nutrition
-published: 2026-12-19
+published: 2026-03-13
 image_alt: A sliced loaf of banana bread on a wooden board
 image_credit: Photo by Evangelina Silina on Unsplash
 image_credit_url: https://unsplash.com/photos/sliced-bread-on-brown-wooden-chopping-board-Dcrpmris9Yc

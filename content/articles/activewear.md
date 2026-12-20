@@ -3,7 +3,7 @@ title: Detox to retox: why your activewear might be a problem
 slug: activewear
 description: You swapped your oils, filtered your water and tracked your protein, then pulled on leggings that may carry "forever chemicals". What testing found, and the easy swaps.
 category: Everyday exposures
-published: 2026-12-19
+published: 2026-10-07
 image_alt: Mannequins in a shop displaying leggings in different colours
 image_credit: Photo by Austin on Unsplash
 image_credit_url: https://unsplash.com/photos/mannequins-display-colorful-leggings-and-athletic-wear-Ydr3DI9U4o4

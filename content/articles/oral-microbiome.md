@@ -3,7 +3,7 @@ title: Your mouth is an ecosystem: how to look after your oral microbiome
 slug: oral-microbiome
 description: Your mouth is home to a whole ecosystem of bacteria. What the research says about diet, toothpaste, mouthwash, flossing and oil pulling, and what I do every day.
 category: Everyday health
-published: 2026-12-19
+published: 2026-06-16
 image_alt: A bamboo toothbrush resting on a small metal tin
 image_credit: Photo by Nacho Fernández on Unsplash
 image_credit_url: https://unsplash.com/photos/brown-wooden-toothbrush-gFixufaXB0k

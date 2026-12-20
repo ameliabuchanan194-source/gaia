@@ -3,7 +3,7 @@ title: Why seed oils might not be all bad: oxidation, omega-6 and the modern foo
 slug: seed-oils
 description: Are seed oils really the villain? A look at processing, oxidation and the omega-6 to omega-3 balance, and what to cook with instead.
 category: Nutrition
-published: 2026-12-08
+published: 2026-05-07
 image_alt: A glass bottle of olive oil beside fresh olives
 image_credit: Photo by Roberta Sorge on Unsplash
 image_credit_url: https://unsplash.com/photos/clear-glass-cruet-bottle-uOBApnN_K7w

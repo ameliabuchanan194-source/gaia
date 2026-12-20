@@ -3,7 +3,7 @@ title: Women are not small men: what fasting really does for us
 slug: fasting
 description: Intermittent fasting is sold as a tool for everyone. Dr Stacy Sims says active women often get the opposite of what's promised. Here's what the research shows.
 category: Nutrition
-published: 2026-12-19
+published: 2026-06-04
 image_alt: A cup of black coffee on a white saucer
 image_credit: Photo by Emre on Unsplash
 image_credit_url: https://unsplash.com/photos/cup-of-coffee-on-white-ceramic-saucer-NZMeJsrMC8U

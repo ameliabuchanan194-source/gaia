@@ -3,7 +3,7 @@ title: Saunas and ice baths: do women need a different approach?
 slug: hot-cold-exposure
 description: Dr Stacy Sims says women should plunge warmer and lean into heat. The research is more mixed, and body size may explain more than sex. Here's what holds up.
 category: Strength & recovery
-published: 2026-12-19
+published: 2026-05-28
 image_alt: A wooden sauna with a wood-burning stove and a window onto trees
 image_credit: Photo by Clay Banks on Unsplash
 image_credit_url: https://unsplash.com/photos/a-wood-burning-stove-inside-of-a-wooden-cabin-sDqyw1c5xaM

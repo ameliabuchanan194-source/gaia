@@ -3,7 +3,7 @@ title: The Non-Stick Pan Making You Sick
 slug: non-stick-pans
 description: After watching Dark Waters, I swapped my non-stick pans. What PTFE, PFOA and “forever chemicals" are, and safer cookware for everyday cooking.
 category: Everyday exposures
-published: 2026-12-08
+published: 2026-03-27
 update: 2026-12-19 | Changed my advice on ceramic pans. I originally listed high-quality ceramic as one of the best alternatives; newer research on what ceramic coatings contain and can shed has made me more cautious, so I've taken it off that list and written [a separate article on ceramic nonstick](ceramic-nonstick.html).
 image_alt: Stainless steel pots and pans on a kitchen shelf
 image_credit: Photo by Adam Dachis on Unsplash

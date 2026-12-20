@@ -3,7 +3,7 @@ title: What happened to offal? The forgotten nutrient powerhouse
 slug: offal
 description: Liver, heart and kidney were everyday food a few generations ago. Why offal disappeared, what makes it so nutrient-dense, and the easiest way to bring it back.
 category: Nutrition
-published: 2026-12-19
+published: 2026-10-28
 image_alt: A butcher's counter with cuts of meat on display
 image_credit: Photo by Kyle Mackie on Unsplash
 image_credit_url: https://unsplash.com/photos/qgfjZUXup1M
