@@ -1,4 +1,4 @@
-I'm Amelia. Six years ago, I went into a health and wellness deep dive when my mother became seriously ill. I read books and articles, watched documentaries, listened to podcasts and took notes on all of it. What struck me first was how often the sources contradicted each other, and how hard it was to cut through the noise.
+I'm Amelia. Six years ago, I went into a health and wellness deep dive when my mother became seriously ill. I read books and articles, watched documentaries, listened to podcasts and took notes on all of it. What struck me first was how often the sources contradicted each other and how hard it was to cut through the noise.
 
 I also noticed how many women around me were struggling, from fertility problems to digestive issues to autoimmune disease.
 
