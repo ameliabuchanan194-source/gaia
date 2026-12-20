@@ -400,6 +400,7 @@ def build():
 <img class="hero-bg" src="assets/hero-bg.jpg" srcset="assets/hero-bg-800.jpg 800w, assets/hero-bg.jpg 1563w" sizes="100vw" alt="" width="1563" height="1563">
 <div class="wrap">
 <h1><span class="vh">{SITE['name']}</span>{WORDMARK}</h1>
+<p class="headline">{html.escape(SITE['headline'])}</p>
 <p class="lede">{html.escape(SITE['tagline'])}</p>
 <div class="row"><a class="btn light" href="articles/index.html">Read the articles</a><a class="btn ghost light" href="#newsletter">Get the newsletter</a></div>
 </div></section>
@@ -407,7 +408,7 @@ def build():
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
 <section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><div class="principles">{p_html}</div></div></section>
 {SIGNUP.replace('band alt', 'band')}'''
-    (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['tagline'], body=body, path='', depth=0))
+    (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['headline']+' '+SITE['tagline'], body=body, path='', depth=0))
 
     # research library
     write_research(articles)

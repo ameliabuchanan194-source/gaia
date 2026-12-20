@@ -52,7 +52,8 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
 .hero .wrap{width:100%;padding-block:clamp(48px,8vw,104px)}
 .hero h1 .wordmark{display:block;width:clamp(220px,38vw,460px);height:auto;color:#fff;filter:drop-shadow(0 2px 18px rgba(44,52,36,.35))}
-.hero p.lede{font-size:clamp(18px,2vw,21px);color:#fff;font-weight:500;max-width:34ch;margin:20px 0 28px;text-shadow:0 1px 2px rgba(44,52,36,.35),0 2px 16px rgba(44,52,36,.5)}
+.hero p.headline{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.2;color:#fff;margin:22px 0 0;max-width:22ch;text-shadow:0 1px 2px rgba(44,52,36,.35),0 2px 16px rgba(44,52,36,.5)}
+.hero p.lede{font-size:clamp(17px,1.8vw,20px);color:#fff;font-weight:500;max-width:38ch;margin:12px 0 28px;text-shadow:0 1px 2px rgba(44,52,36,.35),0 2px 16px rgba(44,52,36,.5)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--olive);color:var(--bg);text-decoration:none;font:500 16px var(--sans);border:0;cursor:pointer}
 .btn:hover{background:var(--deep);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--olive);border:1px solid var(--olive)}

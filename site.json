@@ -1,7 +1,8 @@
 {
   "name": "Gaia",
-  "tagline": "Evidence-based writing on women's health, nutrition and the everyday exposures in our homes.",
+  "tagline": "Evidence-based writing for women that cuts through the noise on nutrition, lifestyle and environment.",
   "author": "Amelia Deer",
   "site_url": "https://gaia-amelia-deer.netlify.app",
-  "repo": "https://github.com/ameliabuchanan194-source/gaia"
+  "repo": "https://github.com/ameliabuchanan194-source/gaia",
+  "headline": "Informed choices, one decision at a time."
 }
