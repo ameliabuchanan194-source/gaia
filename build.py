@@ -417,7 +417,7 @@ def build():
     # about
     about = (ROOT / 'content' / 'about.md').read_text()
     about_html, _ = render(clean(about, 'about', warn))
-    body = f'<div class="wrap"><div class="page"><h1>About</h1>{about_html}</div></div>{SIGNUP}'
+    body = f'<div class="wrap"><div class="page about"><h1>About</h1><img class="about-photo" src="assets/amelia.jpg" alt="Amelia Deer" width="720" height="900">{about_html}</div></div>{SIGNUP}'
     (OUT / 'about.html').write_text(page(title='About', description=f'About {SITE["name"]} and why I write it.', body=body, path='about', depth=0, current='about'))
 
     # 404, robots, sitemap

@@ -213,3 +213,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 
 .how-text{font-size:clamp(17px,1.6vw,19px);line-height:1.7;max-width:62ch;margin:0;color:var(--ink)}
 .how-text a{color:var(--olive)}
+.about-photo{float:right;width:min(300px,42%);height:auto;margin:6px 0 20px 32px;border-radius:16px}
+@media(max-width:600px){.about-photo{float:none;display:block;width:100%;max-width:360px;margin:8px 0 24px}}
+.page.about::after{content:"";display:block;clear:both}
+.page.about h2{clear:both;margin-top:40px;margin-bottom:10px}
