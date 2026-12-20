@@ -406,7 +406,7 @@ def build():
 </div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Latest articles</h2><a href="articles/index.html">All articles</a></div>
 <div class="cards">{''.join(card(a, '') for a in articles[:6])}</div></div></section>
-<section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><div class="principles">{p_html}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="head"><h2>How I research</h2><a href="research.html">Browse the research library</a></div><p class="how-text">Health research can be overwhelming, and studies often contradict each other. I try to keep a balanced view, and every article links to the research behind it. The evidence is always evolving, so when it changes, I update the article and note what changed, as I did with my <a href="articles/non-stick-pans.html#ceramic-update">advice on ceramic pans</a>.</p></div></section>
 {SIGNUP.replace('band alt', 'band')}'''
     (OUT / 'index.html').write_text(page(title=SITE['name'], description=SITE['headline']+' '+SITE['tagline'], body=body, path='', depth=0))
 

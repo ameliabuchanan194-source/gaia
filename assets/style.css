@@ -210,3 +210,6 @@ h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:600;line-height:
 .update-note{border-left:3px solid var(--olive);background:var(--paper);border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 1.4em;font-size:15.5px}
 .update-note p{margin:0}
 .update-note strong{color:var(--olive)}
+
+.how-text{font-size:clamp(17px,1.6vw,19px);line-height:1.7;max-width:62ch;margin:0;color:var(--ink)}
+.how-text a{color:var(--olive)}
