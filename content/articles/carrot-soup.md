@@ -4,6 +4,10 @@ slug: carrot-soup
 description: A smooth, gentle carrot soup made with bone broth and herbs. Cheap, easy to eat and full of beta-carotene.
 category: Recipes
 published: 2026-04-24
+image_alt: Hands holding a bowl of smooth orange carrot soup with a cream swirl and coriander
+image_credit: Photo by Rob Wingate on Unsplash
+image_credit_url: https://unsplash.com/photos/bowl-of-creamy-orange-soup-with-swirl-and-herb-garnish-6EYlAbV2F3M
+image_focus: 50% 50%
 ---
 A bowl of carrot soup is about as gentle as food gets. It's smooth, sweet, easy to eat and very cheap to make, which made it a regular when my mum needed soft, simple meals.
 
