@@ -234,7 +234,7 @@ def card(a, up):
 
 
 SIGNUP = '''<section class="band alt" id="newsletter"><div class="wrap sign">
-<div><h2>The Gaia newsletter</h2><p>New articles and research updates, straight to your inbox. No spam, and you can leave whenever you like.</p></div>
+<div><h2>The Gaia newsletter</h2><p>Be the first to read new articles, and to know when the research changes one.</p></div>
 <form class="signup" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company">
 <input type="hidden" name="form-name" value="newsletter">
 <p hidden><label>Leave this empty <input name="company"></label></p>
