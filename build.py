@@ -150,7 +150,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
     up = '../' * depth
     full_title = title if title == SITE['name'] else f'{title} | {SITE["name"]}'
     canonical = f'<link rel="canonical" href="{SITE["site_url"].rstrip("/")}/{path}">' if SITE['site_url'] else ''
-    nav = [('Articles', 'articles/index.html', 'articles'), ('Research', 'research.html', 'research'), ('About', 'about.html', 'about')]
+    nav = [('Articles', 'articles/index.html', 'articles'), ('Recipes', 'recipes.html', 'recipes'), ('Research', 'research.html', 'research'), ('About', 'about.html', 'about')]
     nav_html = ''.join(f'<a href="{up}{href}"{" aria-current=page" if key == current else ""}>{label}</a>' for label, href, key in nav)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -189,7 +189,7 @@ def page(*, title, description, body, path, depth, current='', extra_head='', sh
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fbrand">{WORDMARK}<p>{SITE['name']} is for education and isn't medical advice. Please speak to your GP or a qualified practitioner about your own health, especially in pregnancy.</p></div>
-<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}research.html">Research library</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
+<nav aria-label="Footer"><a href="{up}articles/index.html">Articles</a><a href="{up}recipes.html">Recipes</a><a href="{up}research.html">Research library</a><a href="{up}about.html">About</a><a href="{up}index.html#newsletter">Newsletter</a></nav>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
@@ -325,7 +325,7 @@ def build():
 
     # article pages
     for a in articles:
-        others = [o for o in articles if o is not a][:3]
+        others = [o for o in articles if o is not a and (o['category']=='Recipes')==(a['category']=='Recipes')][:3]
         toc = ''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in a['toc'])
         sources = ''.join(source_item(s) for s in a['sources'])
         updated = f'<span>Updated {nice_date(a["updated"])}</span>' if a.get('updated') else ''
@@ -360,7 +360,7 @@ def build():
             c = html.escape(a['image_credit'])
             credit = f'<p class="credit"><a href="{html.escape(a["image_credit_url"])}" rel="noopener">{c}</a></p>' if a.get('image_credit_url') else f'<p class="credit">{c}</p>'
         body = f'''<header class="article-head{' has-img' if info else ''}">{head_img}<div class="wrap"><div class="inner">
-<div class="crumb"><a href="index.html">Articles</a> · {html.escape(a['category'])}</div>
+<div class="crumb">{'<a href="../recipes.html">Recipes</a>' if a['category']=='Recipes' else '<a href="index.html">Articles</a> · '+html.escape(a['category'])}</div>
 <h1>{html.escape(a['title'])}</h1>
 <p class="dek">{html.escape(a['description'])}</p>
 <div class="meta"><span>By {SITE['author']}</span><span>{nice_date(a['published'])}</span>{updated}{version}<span>{a['minutes']} min read</span><span><a href="#sources">{len(a['sources'])} source{'' if len(a['sources'])==1 else 's'}</a></span></div>
@@ -379,15 +379,23 @@ def build():
 <div class="cards">{''.join(card(o, '../') for o in others)}</div></div></section>'''
         ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
         (OUT / 'articles' / f'{a["slug"]}.html').write_text(
-            page(title=a['title'], description=a['description'], body=body, path=f'articles/{a["slug"]}', depth=1, current='articles', extra_head=ld, share=a['slug'], kind='article'))
+            page(title=a['title'], description=a['description'], body=body, path=f'articles/{a["slug"]}', depth=1, current=('recipes' if a['category']=='Recipes' else 'articles'), extra_head=ld, share=a['slug'], kind='article'))
 
     # articles index
     body = f'''<header class="article-head"><div class="wrap"><div class="inner">
 <h1>Articles</h1><p class="dek">Everything I&#39;ve written so far, with the sources at the end of each article.</p>
 </div></div></header>
-<section class="band"><div class="wrap"><div class="cards">{''.join(card(a, '../') for a in articles)}</div></div></section>'''
+<section class="band"><div class="wrap"><div class="cards">{''.join(card(a, '../') for a in articles if a['category'] != 'Recipes')}</div></div></section>'''
     (OUT / 'articles' / 'index.html').write_text(
         page(title='Articles', description='All Gaia articles on women\'s health, nutrition and everyday exposures.', body=body, path='articles/', depth=1, current='articles'))
+
+    # recipes index
+    body = f'''<header class="article-head"><div class="wrap"><div class="inner">
+<h1>Recipes</h1><p class="dek">Simple, everyday meals cooked to get the most out of them: gentle on digestion, low in AGEs, and made with bone broth and good fats.</p>
+</div></div></header>
+<section class="band"><div class="wrap"><div class="cards">{''.join(card(a, '') for a in articles if a['category'] == 'Recipes')}</div></div></section>'''
+    (OUT / 'recipes.html').write_text(
+        page(title='Recipes', description='Simple, nutrient-dense everyday recipes from Gaia.', body=body, path='recipes', depth=0, current='recipes'))
 
     # home
     principles = [

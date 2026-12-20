@@ -1,8 +1,8 @@
 ---
-title: Cassava banana bread
+title: Grain-free banana bread that actually tastes like bread
 slug: cassava-banana-bread
 description: A grain-free, paleo-friendly banana bread made with cassava flour. Soft, properly "bready" and simple to make.
-category: Nutrition
+category: Recipes
 published: 2026-03-13
 image_alt: A sliced loaf of banana bread on a wooden board
 image_credit: Photo by Evangelina Silina on Unsplash
