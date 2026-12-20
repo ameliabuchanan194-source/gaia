@@ -2,7 +2,7 @@ I'm Amelia. Six years ago, I went into a health and wellness deep dive when my m
 
 I also noticed how many women around me were struggling, from fertility problems to digestive issues to autoimmune disease.
 
-I'm passionate about this. I live and breathe it, and living well is a big theme in my life and in the lives of the people around me. I started Gaia to make sense of the noise, to keep improving the way I live, and to share what I learn with the women around me.
+This is something I genuinely love. Living well has always been central to my life and to the lives of those closest to me. I started Gaia to make sense of the research, to keep refining how I live, and to share what I learn with other women.
 
 ## Not medical advice
 
