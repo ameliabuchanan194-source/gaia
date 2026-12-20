@@ -1,5 +1,5 @@
 ---
-title: Low and slow: the beef stew I made for my parents
+title: Low and slow: the beef stew that's now a staple in my home
 slug: beef-stew
 description: A simple oven stew made with bone broth and bavette, cooked low and slow in plenty of liquid. Gentle to eat and kinder on the AGEs.
 category: Recipes
